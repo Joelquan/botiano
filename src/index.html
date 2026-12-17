@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Botiano — Specialists You Own</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #faf5ec;
+    color: #471429;
+    font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 20px 40px;
+  }
+  .mark {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 700;
+    font-size: 21px;
+    letter-spacing: 6px;
+    color: #471429;
+  }
+  .mark .b { color: #c9a24b; }
+  h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(38px, 7vw, 58px);
+    line-height: 1.08;
+    text-align: center;
+    margin-top: 34px;
+    max-width: 640px;
+  }
+  .sub {
+    margin-top: 16px;
+    font-size: 18px;
+    line-height: 1.55;
+    text-align: center;
+    color: #5e1f38;
+    max-width: 520px;
+  }
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+    justify-content: center;
+    margin-top: 48px;
+    width: 100%;
+    max-width: 860px;
+  }
+  .card {
+    background: #fdfaf2;
+    border: 1px solid #e8dcc4;
+    border-radius: 18px;
+    box-shadow: 0 14px 34px rgba(71, 20, 41, 0.10);
+    padding: 36px 32px 32px;
+    width: 380px;
+    max-width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .card .name {
+    font-family: "Great Vibes", cursive;
+    font-size: 52px;
+    line-height: 1.1;
+    color: #5e1f38;
+  }
+  .card .role {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+  .card .line {
+    margin-top: 14px;
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: #5e1f38;
+  }
+  .card .price {
+    margin-top: 20px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 700;
+    font-size: 30px;
+    color: #a37f2c;
+  }
+  .card .once { font-size: 13.5px; color: #5e1f38; margin-top: 2px; }
+  .btn {
+    margin-top: 22px;
+    display: inline-block;
+    background: #5e1f38;
+    color: #fdfaf2;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 13px 34px;
+    border-radius: 999px;
+  }
+  .btn:hover { background: #471429; }
+  footer {
+    margin-top: 54px;
+    font-size: 14.5px;
+    color: #5e1f38;
+    text-align: center;
+  }
+  footer .soon { font-family: "Cormorant Garamond", Georgia, serif; font-size: 17px; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+  <div class="mark"><span class="b">B</span>OTIANO</div>
+
+  <h1>Specialists you buy once<br>and own.</h1>
+  <p class="sub">Each one is a person, not an app. She lives on your phone, works offline, and answers from her own deep store of counsel. No account. No subscription.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="name">Anna</div>
+      <div class="role">Happy Wife Specialist</div>
+      <p class="line">Love her well. Every day. Anna helps a husband understand his wife and shows him, in small daily ways, how to love her.</p>
+      <div class="price">$27</div>
+      <div class="once">One payment. Yours to keep.</div>
+      <a class="btn" href="/anna">Meet Anna</a>
+    </div>
+
+    <div class="card">
+      <div class="name">Caroline</div>
+      <div class="role">Marriage After Thirty Specialist</div>
+      <p class="line">For the single Christian woman over thirty who is still waiting. Caroline answers her questions, names the bad advice, and walks with her day by day.</p>
+      <div class="price">$37</div>
+      <div class="once">One payment. Yours to keep.</div>
+      <a class="btn" href="/caroline">Meet Caroline</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="soon">More specialists are coming.</div>
+  </footer>
+</body>
+</html>
