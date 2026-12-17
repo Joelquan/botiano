@@ -25,7 +25,10 @@ try {
   const stmt = (n) => { const a = src.indexOf('var ' + n + '='); return a < 0 ? null : src.slice(a, a + 160).replace(/[A-Za-z0-9+/=]{60,}/g, '<b64>'); };
   info.push('FRAMES ' + (FRAMES ? FRAMES.length : 'none') + ' :: ' + stmt('FRAMES'));
   info.push('DESIGNS ' + (DESIGNS ? DESIGNS.length : 'none') + ' :: ' + stmt('DESIGNS'));
-  const names = ['toCard', 'cardItemsS', 'pickCardItems', 'drawCardS', 'letterCard', 'wPhotoLoad'];
+  const names = ['toCard', 'cardItemsS', 'pickCardItems', 'drawCardS', 'letterCard', 'frameSrc', 'loadIm', 'drawPortraitS', 'dAdvance', 'closeCov'];
+  const around = (needle, before, after) => { const a = src.indexOf(needle); return a < 0 ? null : src.slice(Math.max(0, a - before), a + after); };
+  const snippets = { dIx: around('dIx', 200, 400), cv4: around('id="cv4"', 300, 600), framesStmt: (() => { const a = src.indexOf('var FRAMES='); return src.slice(a, a + 40) + ' ... ' ; })(), framesTail: (() => { const a = src.indexOf('var FRAMES='); let b = a; while (src[b] !== '[') b++; const e = matchEnd(src, b); return src.slice(e, e + 300); })() };
+  writeFileSync('out/snips.json', JSON.stringify(snippets));
   const fns = Object.fromEntries(names.map(n => [n, fnSrc(n)]));
   writeFileSync('out/cards.json', JSON.stringify({ FRAMES, DESIGNS, fns }));
   for (const [k, v] of Object.entries(fns)) info.push(k + ' ' + (v ? v.length : 'none'));
