@@ -1,0 +1,1 @@
+{ "buildCommand": "node extract.mjs", "outputDirectory": "out", "installCommand": "true" }

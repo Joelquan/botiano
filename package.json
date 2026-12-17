@@ -1,0 +1,1 @@
+{ "name": "extract-cards", "private": true, "type": "module", "scripts": { "build": "node extract.mjs" } }
