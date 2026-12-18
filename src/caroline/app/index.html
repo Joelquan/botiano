@@ -960,8 +960,8 @@ function renderDevo(selected){
   var cur=devoCurrentDay();
   var day=selected||cur;
   var entry=null; DATA.devo.forEach(function(x){ if(x.d===day) entry=x; });
-  var free=function(d){ return d<=30; };
-  var html='<h2>Waiting On God</h2><p class="sub">A 365 day devotional on waiting on God, retold in plain modern language. One light reading a day. Your day advances one per calendar day, and your place is kept. The first 30 days are free inside Caroline.</p>';
+  var free=function(d){ return true; };
+  var html='<h2>Waiting On God</h2><p class="sub">A 365 day devotional on waiting on God, retold in plain modern language. One light reading a day. Your day advances one per calendar day, and your place is kept. All 365 days are yours.</p>';
   if(entry && free(day)){
     html+='<div class="card"><span class="tag">Day '+entry.d+' of 365'+(day===cur?' · Your day today':'')+'</span>'+
      '<h3 style="font-size:1.45rem;margin-top:8px;">'+esc(entry.title)+'</h3>'+
@@ -974,13 +974,13 @@ function renderDevo(selected){
   } else if(entry){
     html+='<div class="card"><span class="tag">Day '+entry.d+' of 365 · Locked</span><h3 style="margin-top:8px;">'+esc(entry.title)+'</h3><p>This day sits in a locked month. The first 30 days are free inside Caroline. After day 30, the next month opens at $4.87 a month, or the whole remaining year at $19.27.</p><button class="btn" id="devoUnlockBtn">See how to unlock it</button></div>';
   }
-  var months=["Days 1 to 30, Month 1, free","Days 31 to 60, Month 2","Days 61 to 90, Month 3","Days 91 to 120, Month 4","Days 121 to 150, Month 5","Days 151 to 180, Month 6","Days 181 to 210, Month 7","Days 211 to 240, Month 8","Days 241 to 270, Month 9","Days 271 to 300, Month 10","Days 301 to 330, Month 11","Days 331 to 365, Month 12"];
+  var months=["Days 1 to 30, Month 1","Days 31 to 60, Month 2","Days 61 to 90, Month 3","Days 91 to 120, Month 4","Days 121 to 150, Month 5","Days 151 to 180, Month 6","Days 181 to 210, Month 7","Days 211 to 240, Month 8","Days 241 to 270, Month 9","Days 271 to 300, Month 10","Days 301 to 330, Month 11","Days 331 to 365, Month 12"];
   months.forEach(function(label, mi){
     var start=mi*30+1, end=Math.min(365, mi===11?365:(mi+1)*30);
-    html+='<h3 class="themehead" style="font-size:1.1rem;">'+label+(mi>0?' · Locked':'')+'</h3><div class="monthgrid">';
+    html+='<h3 class="themehead" style="font-size:1.1rem;">'+label+''+'</h3><div class="monthgrid">';
     for(var d=start; d<=end; d++){
-      var cls="daycell"+(d===cur?" today":"")+(d>30?" locked":"")+(S.devoRead[d]&&d!==cur?" done":"");
-      html+='<button class="'+cls+'" data-day="'+d+'">'+d+'<small>'+(d>30?"locked":(S.devoRead[d]?"read":""))+'</small></button>';
+      var cls="daycell"+(d===cur?" today":"")+""+(S.devoRead[d]&&d!==cur?" done":"");
+      html+='<button class="'+cls+'" data-day="'+d+'">'+d+'<small>'+(S.devoRead[d]?"read":"")+'</small></button>';
     }
     html+='</div>';
   });
@@ -988,11 +988,11 @@ function renderDevo(selected){
   document.querySelectorAll("#panel-devo .daycell").forEach(function(b){
     b.addEventListener("click", function(){
       var d=parseInt(b.dataset.day,10);
-      if(d>30){ showUnlock(d); } else { renderDevo(d); $("#panel-devo").scrollTop=0; }
+      { renderDevo(d); $("#panel-devo").scrollTop=0; }
     });
   });
   var pv=$("#devoPrev"); if(pv) pv.addEventListener("click", function(){ renderDevo(day-1); $("#panel-devo").scrollTop=0; });
-  var nx=$("#devoNext"); if(nx) nx.addEventListener("click", function(){ if(day+1>30){ showUnlock(day+1); } else { renderDevo(day+1); $("#panel-devo").scrollTop=0; } });
+  var nx=$("#devoNext"); if(nx) nx.addEventListener("click", function(){ { renderDevo(day+1); $("#panel-devo").scrollTop=0; } });
   var un=$("#devoUnlockBtn"); if(un) un.addEventListener("click", function(){ showUnlock(day); });
 }
 function showUnlock(day){
