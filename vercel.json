@@ -1,30 +1,44 @@
 {
-  "outputDirectory": "src",
-  "headers": [
+ "outputDirectory": "src",
+ "headers": [
+  {
+   "source": "/(anna|caroline)/app/sw.js",
+   "headers": [
     {
-      "source": "/anna/app/sw.js",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-cache"
-        }
-      ]
-    },
-    {
-      "source": "/anna/app/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
+     "key": "Cache-Control",
+     "value": "no-cache"
     }
-  ],
-  "redirects": [
+   ]
+  },
+  {
+   "source": "/anna/app/assets/(.*)",
+   "headers": [
     {
-      "source": "/anna/app",
-      "destination": "/anna/app/",
-      "permanent": false
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
     }
-  ]
+   ]
+  },
+  {
+   "source": "/caroline/app/assets/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  }
+ ],
+ "redirects": [
+  {
+   "source": "/anna/app",
+   "destination": "/anna/app/",
+   "permanent": false
+  },
+  {
+   "source": "/caroline/app",
+   "destination": "/caroline/app/",
+   "permanent": false
+  }
+ ]
 }
