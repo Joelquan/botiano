@@ -3,6 +3,8 @@
 The GitHub repository Joelquan/botiano is the only source of truth for botiano.com.
 Claude checks every change (the "car wash") and Joel approves every launch.
 
+**Building a specialist? Follow `docs/BUILD_A_BOT.md`** (spec template, folder layout, engines, brain, safety guard, install, sales page, store card, car wash). Run `python3 tools/check_bot.py src/<name>` before handing over.
+
 ## 1. Never upload to Vercel directly
 - Do not create deployments in the Vercel project "botiano" and do not make new Vercel projects for Botiano.
 - A direct upload replaces the whole site. On Dec 19-20 this took the fixed Anna and Caroline apps offline (/anna/app/ and /caroline/app/ became "page not found") and removed the logo.
