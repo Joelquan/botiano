@@ -30,6 +30,7 @@ Claude checks every change (the "car wash") and Joel approves every launch.
 - An installable, offline web app (manifest, service worker, icons). No downloads.
 - One price, no paid extras, no paywalls.
 - The Botiano visor-b logo; no other brand names (no "Lumitina").
+- Scripture-heavy: every answer carries at least one Bible verse, quoted in full with its reference, on top of whatever PDF or book she is built from. Quote the KJV (public domain) unless Joel has a licence for another translation. See `docs/BUILD_A_BOT.md`, section 5b.
 - KnowHoly is Christian-only: every specialist must fit that, or Joel must approve the exception.
 - A test list of 40 to 60 real questions with expected answers.
 

@@ -81,6 +81,16 @@ Format (for reference):
  "entries": [{"t": "q0", "s": <scale>, "v": "<base64 of 384 int8 values>"}, ...]}
 ```
 
+## 5b. Her scripture (every bot is verse-heavy)
+Every Botiano specialist speaks from the Bible first, and from her PDF or book second.
+- Every answer carries at least one verse, quoted in full with its reference (for example: "The Lord is nigh unto them that are of a broken heart." Psalm 34:18).
+- Aim for 1 to 3 verses per answer. More than 3 starts to feel like a list, not counsel.
+- The verse must fit the question in its own context. Never pull a verse away from what it means (no proof-texting). If unsure, pick a different verse.
+- Quote the King James Version: it is public domain. NIV, ESV, NLT and most modern translations are copyrighted and need a licence before they go in a paid product. Ask Joel first.
+- Check every verse word for word against a KJV text before release. A wrong verse in a Christian product is the worst error she can make.
+- Add a verse to the crisis reply too (Psalm 34:18 is the house default).
+- `tools/check_bot.py` fails a bot whose verse references are fewer than her answers.
+
 ## 6. Install and offline (manifest and sw.js)
 - `templates/manifest.webmanifest`: fill name, short_name, description, colours. `start_url` and `scope` stay `./`.
 - `templates/sw.js`: list every file in the app folder in `FILES`, and give the cache a new name (`<name>-<version>`) every release.
