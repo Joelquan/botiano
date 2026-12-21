@@ -11,7 +11,7 @@ if os.path.exists(os.path.join(app, 'index.html')):
     s = open(os.path.join(app, 'index.html'), encoding='utf-8').read()
     if len(s) > 15_000_000: bad.append(f'app/index.html is {len(s)//1_000_000} MB: engine files must live in assets/voice/, not inside the HTML')
     for pat, msg in [(r'manifest\.webmanifest', 'no manifest link'), (r'serviceWorker\.register', 'no service worker registration'), (r'gate\.js', 'no gate.js'),
-                     (r'call or text (<b>)?988', 'no crisis reply (988) found'), (r'suicid', 'no crisis words found')]:
+                     (r'call or text (<b>)?988', 'no crisis reply (988) found'), (r'suicid', 'no crisis words found'), (r'Verse of the day', 'no "Verse of the day" card'), (r'Verse for the night', 'no "Verse for the night" card')]:
         if not re.search(pat, s): bad.append(msg)
     B = r"(?:[1-3] ?)?(?:Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|Samuel|Kings|Chronicles|Ezra|Nehemiah|Esther|Job|Psalms?|Proverbs|Ecclesiastes|Song of Solomon|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|Corinthians|Galatians|Ephesians|Philippians|Colossians|Thessalonians|Timothy|Titus|Philemon|Hebrews|James|Peter|Jude|Revelation) \d{1,3}:\d{1,3}"
     verses = len(re.findall(B, s))

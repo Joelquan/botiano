@@ -86,9 +86,15 @@ Every Botiano specialist speaks from the Bible first, and from her PDF or book s
 - Every answer carries at least one verse, quoted in full with its reference (for example: "The Lord is nigh unto them that are of a broken heart." Psalm 34:18).
 - Aim for 1 to 3 verses per answer. More than 3 starts to feel like a list, not counsel.
 - The verse must fit the question in its own context. Never pull a verse away from what it means (no proof-texting). If unsure, pick a different verse.
-- Quote the King James Version: it is public domain. NIV, ESV, NLT and most modern translations are copyrighted and need a licence before they go in a paid product. Ask Joel first.
+- The verse sits alongside the practical help and the safety reply, never in place of them.
+- Quote the King James Version or the World English Bible: both are public domain. NIV, ESV, NLT and most modern translations are copyrighted and need a licence before they go in a paid product. Ask Joel first.
 - Check every verse word for word against a KJV text before release. A wrong verse in a Christian product is the worst error she can make.
 - Add a verse to the crisis reply too (Psalm 34:18 is the house default).
+- **Verse of the day and Verse for the night.** Her home screen shows two cards that change every day:
+  - *Verse of the day* (shown until 6 pm): a morning verse for courage and direction in her topic.
+  - *Verse for the night* (shown after 6 pm, or both side by side): a verse for rest, peace and trust.
+  - Write 365 pairs in `specs/<name>-verses.json` as `[{"day":1,"morning":{"ref":"...","text":"..."},"night":{"ref":"...","text":"..."}}, ...]`, pick by day of the year, all offline. She reads them aloud when tapped.
+  - The cards must carry the exact labels "Verse of the day" and "Verse for the night".
 - `tools/check_bot.py` fails a bot whose verse references are fewer than her answers.
 
 ## 6. Install and offline (manifest and sw.js)
