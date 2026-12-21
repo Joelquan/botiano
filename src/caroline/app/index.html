@@ -972,7 +972,7 @@ function renderDevo(selected){
      (day<365? '<button class="btn ghost small" id="devoNext">Next day</button>':'')+'</div></div>';
     if(!S.devoRead[day]){ S.devoRead[day]=true; logActivity("Devotional", "You read Day "+day+": "+entry.title+"."); }
   } else if(entry){
-    html+='<div class="card"><span class="tag">Day '+entry.d+' of 365 · Locked</span><h3 style="margin-top:8px;">'+esc(entry.title)+'</h3><p>This day sits in a locked month. The first 30 days are free inside Caroline. After day 30, the next month opens at $4.87 a month, or the whole remaining year at $19.27.</p><button class="btn" id="devoUnlockBtn">See how to unlock it</button></div>';
+    html+='<div class="card"><span class="tag">Day '+entry.d+' of 365 · Locked</span><h3 style="margin-top:8px;">'+esc(entry.title)+'</h3><p>This day is yours to read.</p><button class="btn" id="devoUnlockBtn">See how to unlock it</button></div>';
   }
   var months=["Days 1 to 30, Month 1","Days 31 to 60, Month 2","Days 61 to 90, Month 3","Days 91 to 120, Month 4","Days 121 to 150, Month 5","Days 151 to 180, Month 6","Days 181 to 210, Month 7","Days 211 to 240, Month 8","Days 241 to 270, Month 9","Days 271 to 300, Month 10","Days 301 to 330, Month 11","Days 331 to 365, Month 12"];
   months.forEach(function(label, mi){
@@ -995,17 +995,7 @@ function renderDevo(selected){
   var nx=$("#devoNext"); if(nx) nx.addEventListener("click", function(){ { renderDevo(day+1); $("#panel-devo").scrollTop=0; } });
   var un=$("#devoUnlockBtn"); if(un) un.addEventListener("click", function(){ showUnlock(day); });
 }
-function showUnlock(day){
-  $("#modal-unlock-body").innerHTML='<p class="kicker">Waiting On God, continued</p><h2>Day '+day+' is in a locked month</h2>'+
-   '<p>The first 30 days live free inside Caroline. To keep going:</p>'+
-   '<div class="card"><h3>Month by month</h3><p><b>$4.87 a month</b>, one month at a time, fed into Caroline as you go.</p></div>'+
-   '<div class="card"><h3>The whole remaining year</h3><p><b>$19.27 once</b>, for every remaining day of the 365.</p></div>'+
-   '<p class="small">Buying happens on the Lumitina selling page, not inside Caroline, and no payment is taken here. Once a month is yours, it opens here and your reading continues day by day.</p>'+
-   '<button class="btn block" id="unlockClose">Back to my reading</button>';
-  $("#modal-unlock").classList.add("open");
-  $("#unlockClose").addEventListener("click", function(){ $("#modal-unlock").classList.remove("open"); });
-}
-
+function showUnlock(day){ renderDevo(day); }
 /* ---------- BOOKS ---------- */
 function renderBooks(){
   var html='<h2>Books</h2><p class="sub">Nine public domain books that feed Caroline\'s counsel. Your progress shows on the shelf, and your place is kept between visits. Waiting On God! is readable in full, right here, or as a summary in points.</p>';

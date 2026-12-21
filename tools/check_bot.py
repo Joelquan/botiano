@@ -1,0 +1,31 @@
+"""Quick pre-car-wash check of a specialist folder. Usage: python3 tools/check_bot.py src/<name>"""
+import os, re, sys, json
+d = sys.argv[1].rstrip('/'); name = os.path.basename(d); app = os.path.join(d, 'app'); bad = []
+def need(p):
+    if not os.path.exists(os.path.join(d, p)): bad.append('missing ' + p)
+for p in ['index.html', 'app/index.html', 'app/gate.js', 'app/manifest.webmanifest', 'app/sw.js', 'app/icon-192.png', 'app/icon-512.png', 'app/apple-touch-icon.png',
+          'app/assets/voice/ort-wasm-simd.wasm.bin', 'app/assets/voice/piper_phonemize.wasm.bin', 'app/assets/voice/piper_phonemize.data.bin',
+          'app/assets/voice/meaning/model_quantized.onnx.bin', 'app/assets/voice/meaning/vocab.json', 'app/assets/voice/meaning/vectors.json']: need(p)
+if os.path.exists(os.path.join(app, 'assets/voice/ort-wasm.wasm.bin')): bad.append('remove app/assets/voice/ort-wasm.wasm.bin (unused, adds size)')
+if os.path.exists(os.path.join(app, 'index.html')):
+    s = open(os.path.join(app, 'index.html'), encoding='utf-8').read()
+    if len(s) > 15_000_000: bad.append(f'app/index.html is {len(s)//1_000_000} MB: engine files must live in assets/voice/, not inside the HTML')
+    for pat, msg in [(r'manifest\.webmanifest', 'no manifest link'), (r'serviceWorker\.register', 'no service worker registration'), (r'gate\.js', 'no gate.js'),
+                     (r'call or text (<b>)?988', 'no crisis reply (988) found'), (r'suicid', 'no crisis words found')]:
+        if not re.search(pat, s): bad.append(msg)
+    for pat, msg in [(r'[Ll]umitina', 'other brand name "Lumitina"'), (r'(?<!use )this file(?! except)', '"this file" wording'), (r'\$\d+\.\d\d a month', 'monthly price / paywall wording')]:
+        if re.search(pat, s): bad.append(msg + ' in app')
+if os.path.exists(os.path.join(d, 'index.html')):
+    s = open(os.path.join(d, 'index.html'), encoding='utf-8').read()
+    if re.search(r'\bdownload\b', s, re.I): bad.append('sales page has a Download button/attribute')
+    if f'/{name}/app/' not in s: bad.append(f'sales page has no "Open" link to /{name}/app/')
+    if 'viewBox="36 0 134 186"' not in s: bad.append('sales page missing the visor-b logo')
+sw = os.path.join(app, 'sw.js')
+if os.path.exists(sw) and not re.search(r"CACHE\s*=\s*'" + re.escape(name), open(sw).read()): bad.append(f"sw.js cache name should start with '{name}-'")
+v = os.path.join(app, 'assets/voice/meaning/vectors.json')
+if os.path.exists(v):
+    m = json.load(open(v)); ts = {}
+    for e in m.get('entries', []): ts[e['t']] = ts.get(e['t'], 0) + 1
+    thin = [t for t, c in ts.items() if c < 3]
+    if thin: bad.append(f'{len(thin)} of {len(ts)} answers have fewer than 3 wordings (aim for 5 to 8)')
+print(('PASS ' if not bad else 'FAIL ') + name); [print(' -', b) for b in bad]; sys.exit(1 if bad else 0)
