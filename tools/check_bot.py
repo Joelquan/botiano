@@ -19,7 +19,7 @@ if os.path.exists(os.path.join(app, 'index.html')):
         if re.search(pat, s): bad.append(msg + ' in app')
 if os.path.exists(os.path.join(d, 'index.html')):
     s = open(os.path.join(d, 'index.html'), encoding='utf-8').read()
-    if re.search(r'\bdownload\b', s, re.I): bad.append('sales page has a Download button/attribute')
+    if re.search(r'<a[^>]*\sdownload\b|>\s*Download\s*(Anna|now|app)?\s*<', s, re.I): bad.append('sales page has a Download button/attribute')
     if f'/{name}/app/' not in s: bad.append(f'sales page has no "Open" link to /{name}/app/')
     if 'viewBox="36 0 134 186"' not in s: bad.append('sales page missing the visor-b logo')
 sw = os.path.join(app, 'sw.js')

@@ -1,4 +1,4 @@
-const CACHE='anna-451bfdf4';
+const CACHE='anna-bbd46b88';
 const FILES=["./gate.js","./", "./apple-touch-icon.png", "./assets/voice/meaning/model_quantized.onnx.bin", "./assets/voice/meaning/vectors.json", "./assets/voice/meaning/vocab.json", "./assets/voice/ort-wasm-simd.wasm.bin", "./assets/voice/piper/en_US-amy-medium.onnx.bin", "./assets/voice/piper/en_US-amy-medium.onnx.json", "./assets/voice/piper_phonemize.data.bin", "./assets/voice/piper_phonemize.wasm.bin", "./icon-192.png", "./icon-512.png", "./index.html", "./manifest.webmanifest"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k.startsWith('anna-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
