@@ -3222,14 +3222,14 @@ var BANK={"Love": [["Charity suffereth long, and is kind; charity envieth not; c
 function W(){try{return JSON.parse(localStorage.getItem('anna.wifeProfile.v2')||'{}')||{}}catch(e){return{}}}
 function wrap(ctx,text,maxW){var w=text.split(' '),lines=[],l='';w.forEach(function(x){var t=l?l+' '+x:x;if(ctx.measureText(t).width>maxW&&l){lines.push(l);l=x}else l=t});if(l)lines.push(l);return lines}
 function card(text,ref){var w=W(),sig=(w.manSign&&w.manSign!=='Your love')?w.manSign:(w.manPet||w.manFull||''),nm=w.name||'';var c=document.createElement('canvas');c.width=1080;c.height=1350;var x=c.getContext('2d');
-x.fillStyle='#faf5ec';x.fillRect(0,0,1080,1350);x.strokeStyle='#5e1f38';x.lineWidth=18;x.strokeRect(40,40,1000,1270);x.strokeStyle='#c9a24b';x.lineWidth=3;x.strokeRect(78,78,924,1194);
+var PAL=['#c25b7a','#8e72c0','#d98fa0','#9c5878','#e0806b','#5e1f38','#b28bd0'];var SIG=['#a3405f','#6f53a3','#b0566e','#7e3f5d','#b8553f','#5e1f38','#8a5fae'];var col=PAL[new Date().getDay()],scol=SIG[new Date().getDay()];x.fillStyle='#faf5ec';x.fillRect(0,0,1080,1350);x.strokeStyle=col;x.lineWidth=18;x.strokeRect(40,40,1000,1270);x.strokeStyle='#c9a24b';x.lineWidth=3;x.strokeRect(78,78,924,1194);
 x.fillStyle='#c9a24b';x.font='54px Georgia,serif';x.textAlign='center';x.fillText('\u2766',540,190);
 if(nm){x.fillStyle='#a07d35';x.font='600 34px Georgia,serif';x.fillText('For '+nm,540,262)}
 var size=text.length>200?50:text.length>130?56:64;x.fillStyle='#3a2230';x.font='italic '+size+'px Georgia,serif';var lines=wrap(x,'\u201c'+text+'\u201d',820);var lh=size*1.38,top=700-lines.length*lh/2+size/2;
 lines.forEach(function(l,i){x.fillText(l,540,top+i*lh)});var y=top+lines.length*lh+30;
 x.fillStyle='#a07d35';x.font='600 36px Georgia,serif';x.fillText(ref+' (KJV)',540,y);
 x.strokeStyle='#c9a24b';x.lineWidth=2;x.beginPath();x.moveTo(440,1080);x.lineTo(640,1080);x.stroke();
-x.fillStyle='#5e1f38';x.font='italic 46px Georgia,serif';x.fillText(sig?('With love, '+sig):'With all my love',540,1160);return c}
+x.fillStyle=scol;x.font='italic 46px Georgia,serif';x.fillText(sig?('With love, '+sig):'With all my love',540,1160);return c}
 var cur=null;
 function open(text,ref){cur={t:text,r:ref};var c=card(text,ref);document.getElementById('vcmImg').src=c.toDataURL('image/jpeg',.92);cur.c=c;document.getElementById('vcmHint').textContent='';document.getElementById('vcm').hidden=false}
 function txt(){var w=W(),sig=(w.manSign&&w.manSign!=='Your love')?w.manSign:'';var m='\u201c'+cur.t+'\u201d ('+cur.r+', KJV)\n\nThinking of you. I love you.'+(sig?'\n'+sig:'');try{if(navigator.share){navigator.share({text:m}).catch(function(){});return}}catch(e){}location.href='sms:?&body='+encodeURIComponent(m)}
