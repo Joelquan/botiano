@@ -17,7 +17,7 @@ module.exports = async (req, res) => {
     const tags = [s.metadata && s.metadata.specialist].concat(((s.line_items && s.line_items.data) || []).map(li => li.price && li.price.metadata && li.price.metadata.specialist));
     if (!paid) return res.status(402).json({ ok: false, why: 'not paid' });
     if (!tags.includes(want)) return res.status(403).json({ ok: false, why: 'different specialist' });
-    return res.status(200).json({ ok: true, specialist: want, email: (s.customer_details && s.customer_details.email) || null });
+    return res.status(200).json({ ok: true, specialist: want });
   } catch (e) {
     return res.status(502).json({ ok: false, why: 'could not reach payments' });
   }

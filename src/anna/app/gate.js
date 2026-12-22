@@ -6,8 +6,18 @@
   var app = (document.currentScript && document.currentScript.dataset.specialist) || '';
   var SHOP = { anna: '/anna/', caroline: '/caroline/' }[app] || '/';
   var KEY = 'botiano.owned.' + app;
-  try { if (localStorage.getItem(KEY)) return; } catch(e) {}
   var q = new URLSearchParams(location.search), sid = q.get('session_id');
+  // On iPhone, the Home Screen copy may not see what Safari saved. So in the browser we keep the
+  // purchase in the address and drop the manifest link: the Home Screen copy then opens with it and confirms itself.
+  var alone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  function carry(id){
+    if (!/^cs_(test|live)_/.test(id || '')) return;
+    if (alone) { history.replaceState(null, '', location.pathname); return; }
+    history.replaceState(null, '', location.pathname + '?session_id=' + encodeURIComponent(id));
+    var drop = function(){ var m = document.querySelector('link[rel="manifest"]'); if (m && /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) m.remove(); };
+    drop(); document.addEventListener('DOMContentLoaded', drop);
+  }
+  try { var own = localStorage.getItem(KEY); if (own) { carry(own); return; } } catch(e) {}
   function screen(title, body, btn){
     var d = document.createElement('div');
     d.id = 'botianoGate';
@@ -19,7 +29,7 @@
   }
   function unlock(){
     try { localStorage.setItem(KEY, sid || 'ok'); } catch(e) {}
-    history.replaceState(null, '', location.pathname);
+    carry(sid);
     var g = document.getElementById('botianoGate'); if (g) g.remove();
   }
   if (sid) {
