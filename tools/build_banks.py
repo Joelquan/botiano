@@ -30,7 +30,7 @@ qs=[]
 for g,t,w,s,k in D['QUOTES']:
     chk=t
     if isinstance(k,tuple):k,chk=k
-    if a.texts and N(chk) not in text(k):bad.append(('QUOTE',t))
+    if a.texts and k!='own' and N(chk) not in text(k):bad.append(('QUOTE',t))
     t=re.sub(r'--','\u2014',t).replace(",\u2014 That 's",", that's").replace(' And hand',' and hand') if "clime" in t else t.replace('--','\u2014')
     qs.append([g,t.replace("'","\u2019") if t.count("'")!=2 else t.replace("'",'\u2018',1).replace("'",'\u2019'),w,s])
 def one(r):

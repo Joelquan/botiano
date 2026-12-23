@@ -79,7 +79,33 @@ SURVEYS=[
 ]
 H='Edward John Hardy';HS='How to Be Happy Though Married, 1887';TM='T. De Witt Talmage';TS='The Wedding Ring';SW='Annie S. Swan';SS='Courtship and Marriage';GG='The Golden Gems of Life';WD='The Wedding Day';CO='William Cobbett';CS='Advice to Young Men, 1829';CH='John Chrysostom';CHS='Homilies on Ephesians, about AD 390';MH='Matthew Henry';MS='Commentary on the Whole Bible'
 # (group, words, who, where, key of the original text used for the check)
-QUOTES=[
+# Joel's own quotes, word for word from his "Anchor — Marriage Quotes" doc (key 'own': not checked against a book)
+OWN=[
+"Marriage is God’s idea. Man did not invent it, so man cannot abolish it.",
+"Marriage is not for the selfish. It is not for the coward. Nor is it for the proud know-it-all. It is for those willing to learn and grow beside someone with weaknesses, faults, strengths, skills and values of their own. If you want to grow, become greater than yourself, and live for others, marriage is your calling.",
+"Marriage is not a dictatorship, nor a democracy, but a theocracy. God rules as head, through two weak vessels He has joined together. They honour each other’s God-given strengths and gifts. The leader serves, and the served learns.",
+"Marriage requires hard work. But you do hard things every day. You harness electricity, build companies and send men to the moon. And you want to give up on your marriage?",
+"Marriage is not a tradition. It is two people of value, and of values, coming together to change the world.",
+"Marriage is a living organism that needs attention. Like a baby, it needs great input to give great output.",
+"Marriage is a life experience like no other. It is a living, breathing being, greater than you. It has its own ways, rhythms, values and authority.",
+"Anger because the truth was spoken. Bitterness because you won’t forgive. Offence because you think you’re flawless. This attitude belongs in your company, not your marriage.",
+"Your spouse is not a doctor, a therapist, an engineer or a psychologist. Those take years of study and practice to master. For those needs, see a specialist.",
+"Your spouse is not your child. Caring for the children is not the same as caring for her. She needs your deep care, your sweet love and your attention too. Like food, she thrives on your supply.",
+"God joined you to make you better and greater than you could ever be alone. Live together, stay joined, become one, and enjoy wisdom, prosperity, love, respect, greatness and long life. There is no other way to have it.",
+"Marriage is for grown-ups. If you’re in it, grow up. It is your opportunity to become greater than you are: to live beyond yourself every day, learning to love, to respect, and to agree even when you see things differently.",
+"Marriage opens the wells of your soul like nothing else can. It reaches deep and brings to the surface every hidden pleasure and every hidden problem. Know who you’re marrying before love, or hate, overwhelms you.",
+"In marriage, you can be loved or hurt by the one you love, and that is the adventure. Sometimes cold, sometimes hot, until it gets warm. Learn, forgive and heal. Love, enjoy and grow.",
+"Your spouse is your supporter in public and your critic in private, so you always win in public. Someone who encourages you and holds you to a high standard, always.",
+"Your spouse is a gift from heaven. She sees your weaknesses and flaws, yet chooses to love you while you work through them. Together, your weakness is now ours. So is your debt.",
+"Marriage is admiring and celebrating the other. Their presence gives you joy and excitement. You love their jokes, their mustache, and even their nose.",
+"In marriage, what annoys you will still annoy you every day. But what you feel is annoyance, not resentment. And when you remember her sacrifice and love, you talk yourself out of it.",
+"Marriage is ‘I can’t wait till she gets home so I can tell her about my day,’ knowing she will feel it with you.",
+"Marriage is living together, growing together, learning together, fighting together, losing together, winning together, crying together, loving together, and becoming amazing together.",
+"Marriage is self-sacrifice: being willing to lay down your life for the other, and wishing you could suffer in their place.",
+"Marriage is a dedication to integrity, a commitment to covenant, and a calling to be yoked with someone different from you: to live with them, and to leave them better than you found them.",
+"Marriage is amazing.",
+]
+QUOTES=[('Anchored Husbands',q,'Joel Quansah','Founder of Anchored Husbands','own') for q in OWN]+[
 ('Decades together',"Forty-two years of married life finds us the same devoted 'cronies' that we were at the beginning.",'James Nasmyth','married 42 years',35534),
 ('Decades together',"Yes! we go gently down the hill of life, And thank our God at every step we go.",'S. C. Hall','on his 54th wedding anniversary',35534),
 ('Decades together',"What is the grave to us? can it divide The destiny of two by God made one?",'S. C. Hall','on his 54th wedding anniversary',35534),
