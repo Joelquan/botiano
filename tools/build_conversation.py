@@ -36,5 +36,6 @@ h=hashlib.sha1(open(vp,'rb').read()).hexdigest()[:8]; ip=os.path.join(APP,'index
 s=re.sub(r"vectors:'vectors\.json[^']*'",f"vectors:'vectors.json?v={h}'",s); open(ip,'w',encoding='utf-8').write(s)
 sw=os.path.join(APP,'sw.js'); w=open(sw).read(); w=re.sub(r'vectors\.json(\?v=\w+)?"',f'vectors.json?v={h}"',w)
 if 'conversation.js' not in w: w=w.replace('"./gate.js",','"./gate.js","./conversation.js",')
-z=hashlib.sha1((s+js+h).encode()).hexdigest()[:8]; w=re.sub(r"CACHE='anna-\w+'",f"CACHE='anna-{z}'",w); open(sw,'w').write(w)
+x=''.join(open(os.path.join(APP,f),encoding='utf-8').read() for f in('banks.js','banks-ui.js','install.js','gate.js'))
+z=hashlib.sha1((s+js+h+x).encode()).hexdigest()[:8]; w=re.sub(r"CACHE='anna-\w+'",f"CACHE='anna-{z}'",w); open(sw,'w').write(w)
 print(f'{len(topics)} topics, {len(chat)} chat, {len(out)} outside, {n} wordings; vectors {h}, cache {z}')

@@ -3054,7 +3054,7 @@ else if (typeof define === 'function' && define['amd'])
         attachMic: attachMic,
         _test: { ensurePiper: ensurePiper, phonemize: phonemize, runPiper: runPiper, ensureWhisper: ensureWhisper, transcribe: transcribe, logMel: logMel, ort: function(){ return ort; }, whEnc: function(){ return whEnc; }, whDec: function(){ return whDec; }, piperCfg: function(){ return piperCfg; }, ensureOrt: ensureOrt, loadBytes: loadBytes }
       };
-    };</script><style>.hls{margin-top:10px;display:grid;gap:6px}.hl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid #e3c9b8;border-radius:12px;padding:7px 9px;background:#fffaf4}.hl-n{flex:1 1 150px;font-size:13px;line-height:1.3;color:#471429}.hl-n b{display:block}.hl-n span{font-size:12px;color:#6d4a58}.hl-c,.hl-t{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none}.hl-c{background:#a3182f;color:#fff}.hl-t{border:1.5px solid #5e1f38;color:#5e1f38;background:#fff}.hl-m{justify-self:start;background:none;border:0;color:#5e1f38;text-decoration:underline;font-size:13px;min-height:36px;cursor:pointer}.hl-home{display:block;width:100%;text-align:left;border:1px solid #e3c9b8;background:#fffaf4;color:#471429;border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;margin:10px 0;cursor:pointer}</style><script src="./conversation.js"></script><script src="./install.js"></script><script>window.AnnaMeaningFactory=function AnnaMeaningFactory(cfg){
+    };</script><style>.hls{margin-top:10px;display:grid;gap:6px}.hl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid #e3c9b8;border-radius:12px;padding:7px 9px;background:#fffaf4}.hl-n{flex:1 1 150px;font-size:13px;line-height:1.3;color:#471429}.hl-n b{display:block}.hl-n span{font-size:12px;color:#6d4a58}.hl-c,.hl-t{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none}.hl-c{background:#a3182f;color:#fff}.hl-t{border:1.5px solid #5e1f38;color:#5e1f38;background:#fff}.hl-m{justify-self:start;background:none;border:0;color:#5e1f38;text-decoration:underline;font-size:13px;min-height:36px;cursor:pointer}.hl-home{display:block;width:100%;text-align:left;border:1px solid #e3c9b8;background:#fffaf4;color:#471429;border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;margin:10px 0;cursor:pointer}</style><script src="./conversation.js"></script><script src="./banks.js"></script><script src="./install.js"></script><script>window.AnnaMeaningFactory=function AnnaMeaningFactory(cfg){
       var THRESH = cfg.threshold || 0.40;
       var TIE = cfg.tieMargin != null ? cfg.tieMargin : 0.03;
       var MAXLEN = 96;
@@ -3270,15 +3270,16 @@ x.strokeStyle='#c9a24b';x.lineWidth=2;x.beginPath();x.moveTo(440,1080);x.lineTo(
 x.fillStyle=scol;x.font='italic 46px Georgia,serif';x.fillText(sig?('With love, '+sig):'With all my love',540,1160);return c}
 var cur=null;
 function open(text,ref){cur={t:text,r:ref};var c=card(text,ref);document.getElementById('vcmImg').src=c.toDataURL('image/jpeg',.92);cur.c=c;document.getElementById('vcmHint').textContent='';document.getElementById('vcm').hidden=false}
-function txt(){var w=W(),sig=(w.manSign&&w.manSign!=='Your love')?w.manSign:'';var m='\u201c'+cur.t+'\u201d ('+cur.r+', KJV)\n\nThinking of you. I love you.'+(sig?'\n'+sig:'');try{if(navigator.share){navigator.share({text:m}).catch(function(){});return}}catch(e){}location.href='sms:?&body='+encodeURIComponent(m)}
+function txt(){var w=W(),sig=(w.manSign&&w.manSign!=='Your love')?w.manSign:'';var m=cur.m||'\u201c'+cur.t+'\u201d ('+cur.r+', KJV)\n\nThinking of you. I love you.'+(sig?'\n'+sig:'');try{if(navigator.share){navigator.share({text:m}).catch(function(){});return}}catch(e){}location.href='sms:?&body='+encodeURIComponent(m)}
 document.getElementById('vcmClose').onclick=function(){document.getElementById('vcm').hidden=true};
 document.getElementById('vcm').onclick=function(e){if(e.target.id==='vcm')this.hidden=true};
 document.getElementById('vcmText').onclick=txt;
-document.getElementById('vcmSend').onclick=function(){var h=document.getElementById('vcmHint');cur.c.toBlob(function(b){try{var f=new File([b],'verse-for-you.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'Thinking of you. I love you.'}).catch(function(){});return}}catch(e){}h.textContent='This browser cannot send pictures directly. Press and hold the card to save or share it, or use "Send as text".'},'image/jpeg',.92)};
-window.vSend=function(t,r){open(t,r)};
+document.getElementById('vcmSend').onclick=function(){var h=document.getElementById('vcmHint');cur.c.toBlob(function(b){try{var f=new File([b],'for-you.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'Thinking of you. I love you.'}).catch(function(){});return}}catch(e){}h.textContent='This browser cannot send pictures directly. Press and hold the card to save or share it, or use "Send as text".'},'image/jpeg',.92)};
+window.vSend=function(t,r){open(t,r)};window.vcOpen=function(c,m){cur={t:'',r:'',c:c,m:m};document.getElementById('vcmImg').src=c.toDataURL('image/jpeg',.92);document.getElementById('vcmHint').textContent='';document.getElementById('vcm').hidden=false};
 var PAL=['#c25b7a','#8e72c0','#d98fa0','#9c5878','#e0806b','#5e1f38','#b28bd0'],SIG=['#a3405f','#6f53a3','#b0566e','#7e3f5d','#b8553f','#5e1f38','#8a5fae'],dd=new Date().getDay();
 var FK='anna.verse.saved';function favs(){try{return JSON.parse(localStorage.getItem(FK)||'[]')||[]}catch(e){return[]}}function favSet(l){try{localStorage.setItem(FK,JSON.stringify(l))}catch(e){}}
 function isFav(r){return favs().some(function(f){return f[1]===r})}
+if(window.ANNA_BANKS){var BO={},BV=ANNA_BANKS.verses;['Marriage','Love','Encouragement','When she is sick','Promises of God'].concat(Object.keys(BANK),Object.keys(BV)).forEach(function(k){if(BO[k])return;var h={};BO[k]=(BANK[k]||[]).concat(BV[k]||[]).filter(function(v){return h[v[1]]?0:h[v[1]]=1})});BANK=BO}
 var cats=Object.keys(BANK),ch=document.getElementById('vbkChips'),sw=document.getElementById('vsw'),feed=document.getElementById('vswFeed'),sch=document.getElementById('vswChips'),curCat=cats[0];
 document.getElementById('vbkOpen').style.setProperty('--vcol',PAL[dd]);
 function list(k){return k==='Saved'?favs():BANK[k]}
@@ -3356,4 +3357,5 @@ var ab=hp.querySelector('.rs-about');if(ab){var ax=el('button','ab-x','\u2039 Ba
 /* hide tabs while typing */
 var inp=$('inp');inp.addEventListener('focus',function(){B.classList.add('kb')});inp.addEventListener('blur',function(){setTimeout(function(){B.classList.remove('kb')},120)});
 })();</script>
+<script src="./banks-ui.js"></script>
 </body></html>
