@@ -6,3 +6,6 @@ Newest first. Each entry: date, who, branch, what changed, why, open questions.
 
 ## Facts, surveys, quotes, extra verses
 Edit `specs/anna-banks.py`, then run `tools/build_banks.py` (add `--texts` to check quotes against the original books), then `tools/build_conversation.py`. Every fact and survey needs a real study and link. Every quote must match its book word for word. The feeds and home cards are in `src/anna/app/banks-ui.js`.
+
+## Verse cards and memories
+`tools/draw_verse_cards.py` draws the seven weekday backgrounds (original art; no downloaded pictures). `src/anna/app/memories.js` is the photo album: photos and notes live only in this phone's IndexedDB (`anna.memories`), nothing is uploaded. Joel's own quotes are in `OWN` in `specs/anna-banks.py`, signed "Founder of Anchored Husbands".
