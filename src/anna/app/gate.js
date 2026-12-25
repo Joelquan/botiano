@@ -20,6 +20,30 @@
     try { localStorage.setItem(DKEY, dev); } catch(e) {}
   }
   var NKEY = 'botiano.owner.' + app;
+  // The buyer's own link for his other phone or iPad. Never carries this phone's id (d=).
+  function myLink(){
+    var s = ''; try { s = localStorage.getItem(KEY) || ''; } catch(e) {}
+    return /^cs_(test|live)_/.test(s) ? location.origin + location.pathname + '?session_id=' + encodeURIComponent(s) : '';
+  }
+  function sendLink(){
+    var u = myLink(); if (!u) return;
+    var msg = 'My link to open Anna on my other phone: ' + u;
+    if (navigator.share) { navigator.share({ title: 'Anna', text: 'My link to open Anna on my other phone', url: u }).catch(function(){}); return; }
+    location.href = 'sms:?&body=' + encodeURIComponent(msg);
+  }
+  function offer(){
+    if (!myLink()) return;
+    var put = function(){
+      if (document.getElementById('botianoSend')) return;
+      var d = document.createElement('div'); d.id = 'botianoSend';
+      d.setAttribute('style', 'position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:99998;background:#471429;color:#fff;border-radius:18px;padding:16px 16px 14px;font-family:system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)');
+      d.innerHTML = '<div style="font-weight:700;font-size:1rem;margin-bottom:4px">Anna is yours.</div><div style="font-size:.88rem;line-height:1.45;opacity:.9;margin-bottom:12px">Want her on your other phone or iPad too? Send yourself your link. Each purchase opens on two phones.</div><div style="display:flex;gap:8px"><button type="button" id="bsGo" style="flex:1;background:#e9c46a;color:#471429;border:0;border-radius:999px;padding:11px;font-weight:700;font-size:.92rem">Send to my other phone</button><button type="button" id="bsNo" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:11px 16px;font-weight:600;font-size:.92rem">Not now</button></div>';
+      document.body.appendChild(d);
+      document.getElementById('bsGo').addEventListener('click', function(){ sendLink(); d.remove(); });
+      document.getElementById('bsNo').addEventListener('click', function(){ d.remove(); });
+    };
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', put) : put();
+  }
   function licensed(){
     var n = ''; try { n = localStorage.getItem(NKEY) || ''; } catch(e) {}
     if (!n) return;
@@ -27,7 +51,9 @@
       if (document.getElementById('botianoLic')) return;
       var l = document.createElement('div'); l.id = 'botianoLic';
       l.setAttribute('style', 'text-align:center;font:600 11px system-ui,sans-serif;color:#8a6d5a;opacity:.8;padding:10px 0 4px');
-      l.textContent = 'Licensed to ' + n + ' \u00b7 one purchase, two phones';
+      l.textContent = 'Licensed to ' + n + ' \u00b7 ';
+      if (myLink()) { var s = document.createElement('a'); s.href = '#'; s.textContent = 'send to my other phone'; s.setAttribute('style', 'color:inherit;text-decoration:underline'); s.addEventListener('click', function(ev){ ev.preventDefault(); sendLink(); }); l.appendChild(s); }
+      else l.appendChild(document.createTextNode('one purchase, two phones'));
       var hl = Array.prototype.find.call(document.querySelectorAll('button,a'), function(e){ return /Help lines/.test(e.textContent); });
       if (hl && hl.parentElement && hl.parentElement.parentElement) hl.parentElement.parentElement.insertBefore(l, hl.parentElement.nextSibling);
       else { l.style.paddingBottom = 'calc(78px + env(safe-area-inset-bottom))'; document.body.appendChild(l); }
@@ -58,6 +84,7 @@
     try { localStorage.setItem(KEY, sid || 'ok'); if (name) localStorage.setItem(NKEY, name); } catch(e) {}
     licensed();
     carry(sid);
+    offer();
     var g = document.getElementById('botianoGate'); if (g) g.remove();
   }
   if (sid) {
