@@ -4,6 +4,7 @@
 const OK = ['anna', 'caroline'];
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, why: 'method not allowed' });
   const id = String((req.query && req.query.session_id) || '');
   const want = String((req.query && req.query.specialist) || '');
   if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id) || !OK.includes(want)) return res.status(400).json({ ok: false, why: 'bad request' });
