@@ -7,17 +7,44 @@
   var SHOP = { anna: '/anna/', caroline: '/caroline/' }[app] || '/';
   var KEY = 'botiano.owned.' + app;
   var q = new URLSearchParams(location.search), sid = q.get('session_id');
+  // This phone's own id, so a purchase can be counted per phone. The Home Screen copy on iPhone
+  // has its own storage, so the id also travels in the address (d=) and the copy adopts it.
+  var DKEY = 'botiano.phone', dev = '';
+  try { dev = localStorage.getItem(DKEY) || ''; } catch(e) {}
+  var qd = q.get('d') || '';
+  if (/^[a-z0-9]{16,40}$/.test(qd) && dev !== qd) { dev = qd; try { localStorage.setItem(DKEY, dev); } catch(e) {} }
+  if (!/^[a-z0-9]{16,40}$/.test(dev)) {
+    var a = new Uint8Array(12); (window.crypto || window.msCrypto).getRandomValues(a);
+    dev = Array.prototype.map.call(a, function(x){ return ('0' + x.toString(36)).slice(-2); }).join('').slice(0, 24);
+    while (dev.length < 16) dev += Math.floor(Math.random() * 36).toString(36);
+    try { localStorage.setItem(DKEY, dev); } catch(e) {}
+  }
+  var NKEY = 'botiano.owner.' + app;
+  function licensed(){
+    var n = ''; try { n = localStorage.getItem(NKEY) || ''; } catch(e) {}
+    if (!n) return;
+    var put = function(){
+      if (document.getElementById('botianoLic')) return;
+      var l = document.createElement('div'); l.id = 'botianoLic';
+      l.setAttribute('style', 'text-align:center;font:600 11px system-ui,sans-serif;color:#8a6d5a;opacity:.8;padding:10px 0 4px');
+      l.textContent = 'Licensed to ' + n + ' \u00b7 one purchase, two phones';
+      var hl = Array.prototype.find.call(document.querySelectorAll('button,a'), function(e){ return /Help lines/.test(e.textContent); });
+      if (hl && hl.parentElement && hl.parentElement.parentElement) hl.parentElement.parentElement.insertBefore(l, hl.parentElement.nextSibling);
+      else { l.style.paddingBottom = 'calc(78px + env(safe-area-inset-bottom))'; document.body.appendChild(l); }
+    };
+    document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', put) : put();
+  }
   // On iPhone, the Home Screen copy may not see what Safari saved. So in the browser we keep the
   // purchase in the address and drop the manifest link: the Home Screen copy then opens with it and confirms itself.
   var alone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   function carry(id){
     if (!/^cs_(test|live)_/.test(id || '')) return;
     if (alone) { history.replaceState(null, '', location.pathname); return; }
-    history.replaceState(null, '', location.pathname + '?session_id=' + encodeURIComponent(id));
+    history.replaceState(null, '', location.pathname + '?session_id=' + encodeURIComponent(id) + '&d=' + dev);
     var drop = function(){ var m = document.querySelector('link[rel="manifest"]'); if (m && /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) m.remove(); };
     drop(); document.addEventListener('DOMContentLoaded', drop);
   }
-  try { var own = localStorage.getItem(KEY); if (own) { carry(own); return; } } catch(e) {}
+  try { var own = localStorage.getItem(KEY); if (own) { carry(own); licensed(); return; } } catch(e) {}
   function screen(title, body, btn){
     var d = document.createElement('div');
     d.id = 'botianoGate';
@@ -27,21 +54,26 @@
     (document.body || document.documentElement).appendChild(d);
     return d;
   }
-  function unlock(){
-    try { localStorage.setItem(KEY, sid || 'ok'); } catch(e) {}
+  function unlock(name){
+    try { localStorage.setItem(KEY, sid || 'ok'); if (name) localStorage.setItem(NKEY, name); } catch(e) {}
+    licensed();
     carry(sid);
     var g = document.getElementById('botianoGate'); if (g) g.remove();
   }
   if (sid) {
-    var shown = function(){ screen('Thank you', 'Confirming your purchase\u2026'); };
+    var settled = false;
+    var shown = function(){ if (!settled) screen('Thank you', 'Confirming your purchase\u2026'); };
     document.body ? shown() : document.addEventListener('DOMContentLoaded', shown);
-    fetch('/api/verify?specialist=' + app + '&session_id=' + encodeURIComponent(sid))
+    fetch('/api/verify?specialist=' + app + '&session_id=' + encodeURIComponent(sid) + '&device=' + dev)
       .then(function(r){ return r.json(); })
       .then(function(j){
-        if (j && j.ok) unlock();
+        settled = true;
+        if (j && j.ok) unlock(j.name);
+        else if (j && j.why === 'phone limit') screen('Already on ' + (j.limit || 2) + ' phones', 'Each purchase opens Anna on ' + (j.limit || 2) + ' phones. If you have a new phone, it can take the place of your old one in ' + j.wait + ' day' + (j.wait === 1 ? '' : 's') + '. Need it sooner? Reply to your receipt email and we will move it for you.', ['Back to the shop', SHOP]);
+        else if (j && j.why === 'refunded') screen('This purchase was refunded', 'This link no longer opens Anna. If that is a mistake, reply to your receipt email.', ['Back to the shop', SHOP]);
         else screen('We could not confirm this purchase', 'If you just paid, wait a minute and open this page again, or reply to your receipt email and we will sort it out.', ['Back to the shop', SHOP]);
       })
-      .catch(function(){ screen('No connection', 'Connect to the internet once to confirm your purchase. After that she works offline.', ['Try again', location.href]); });
+      .catch(function(){ settled = true; screen('No connection', 'Connect to the internet once to confirm your purchase. After that she works offline.', ['Try again', location.href]); });
     return;
   }
   if (!ON) return;
