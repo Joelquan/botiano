@@ -19,7 +19,7 @@
     while (dev.length < 16) dev += Math.floor(Math.random() * 36).toString(36);
     try { localStorage.setItem(DKEY, dev); } catch(e) {}
   }
-  var NKEY = 'botiano.owner.' + app;
+  var NKEY = 'botiano.owner.' + app, CKEY = 'botiano.checked.' + app, GRACE = 30;
   // The buyer's own link for his other phone or iPad. Never carries this phone's id (d=).
   function myLink(){
     var s = ''; try { s = localStorage.getItem(KEY) || ''; } catch(e) {}
@@ -70,7 +70,37 @@
     var drop = function(){ var m = document.querySelector('link[rel="manifest"]'); if (m && /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) m.remove(); };
     drop(); document.addEventListener('DOMContentLoaded', drop);
   }
-  try { var own = localStorage.getItem(KEY); if (own) { carry(own); licensed(); return; } } catch(e) {}
+  try { var own = localStorage.getItem(KEY); if (own) { carry(own); licensed(); recheck(own); return; } } catch(e) {}
+  // Quiet check-in on every open with internet: is this purchase still paid, and is this phone
+  // still one of the allowed ones? Offline she keeps working, but she must check in once
+  // every GRACE days, so a refund or a copied phone cannot keep her by staying offline.
+  function recheck(own){
+    if (!/^cs_(test|live)_/.test(own || '')) return;
+    var last = 0; try { last = parseInt(localStorage.getItem(CKEY) || '0', 10) || 0; } catch(e) {}
+    if (!last) { last = Date.now(); try { localStorage.setItem(CKEY, String(last)); } catch(e) {} }
+    var overdue = Date.now() - last > GRACE * 86400000;
+    var lockOut = function(title, body){
+      try { localStorage.removeItem(KEY); localStorage.removeItem(NKEY); localStorage.removeItem(CKEY); } catch(e) {}
+      var go = function(){ var l = document.getElementById('botianoLic'); if (l) l.remove(); screen(title, body, ['See her in the shop', SHOP]); };
+      document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
+    };
+    var needNet = function(){
+      var go = function(){ screen('Connect once to keep Anna', 'Anna checks in once a month to confirm your purchase. Connect to the internet and open her again. It takes a second, and then she works offline again.', ['Try again', location.pathname]); };
+      document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
+    };
+    fetch('/api/verify?specialist=' + app + '&session_id=' + encodeURIComponent(own) + '&device=' + dev, { cache: 'no-store' })
+      .then(function(r){ return r.json().then(function(j){ return { s: r.status, j: j }; }); })
+      .then(function(x){
+        var j = x.j || {};
+        if (j.ok) { try { localStorage.setItem(CKEY, String(Date.now())); if (j.name) localStorage.setItem(NKEY, j.name); } catch(e) {} var g = document.getElementById('botianoGate'); if (g) g.remove(); return; }
+        if (j.why === 'refunded') return lockOut('This purchase was refunded', 'Anna was refunded, so she is locked on this phone. If that is a mistake, reply to your receipt email. You are welcome back any time.');
+        if (j.why === 'phone limit') return lockOut('Anna is on two other phones', 'Each purchase opens Anna on two phones, and this one is no longer one of them. If this is your phone, reply to your receipt email and we will move her back.');
+        if (j.why === 'purchase not found' || j.why === 'different specialist' || j.why === 'not paid') return lockOut('We could not confirm this purchase', 'Reply to your receipt email and we will sort it out.');
+        // Payments down or not set up: keep working, but still honour the monthly check-in.
+        if (overdue && x.s !== 503) needNet();
+      })
+      .catch(function(){ if (overdue) needNet(); });
+  }
   function screen(title, body, btn){
     var d = document.createElement('div');
     d.id = 'botianoGate';
@@ -81,7 +111,7 @@
     return d;
   }
   function unlock(name){
-    try { localStorage.setItem(KEY, sid || 'ok'); if (name) localStorage.setItem(NKEY, name); } catch(e) {}
+    try { localStorage.setItem(KEY, sid || 'ok'); localStorage.setItem(CKEY, String(Date.now())); if (name) localStorage.setItem(NKEY, name); } catch(e) {}
     licensed();
     carry(sid);
     offer();
