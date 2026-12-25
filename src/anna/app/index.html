@@ -3274,7 +3274,13 @@ function txt(){var w=W(),sig=(w.manSign&&w.manSign!=='Your love')?w.manSign:'';v
 document.getElementById('vcmClose').onclick=function(){document.getElementById('vcm').hidden=true};
 document.getElementById('vcm').onclick=function(e){if(e.target.id==='vcm')this.hidden=true};
 document.getElementById('vcmText').onclick=txt;
-document.getElementById('vcmSend').onclick=function(){var h=document.getElementById('vcmHint');cur.c.toBlob(function(b){try{var f=new File([b],'for-you.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:'Thinking of you. I love you.'}).catch(function(){});return}}catch(e){}h.textContent='This browser cannot send pictures directly. Press and hold the card to save or share it, or use "Send as text".'},'image/jpeg',.92)};
+function vcPrep(){var my=cur;my.f=null;try{my.c.toBlob(function(bl){try{my.f=new File([bl],'for-you.jpg',{type:'image/jpeg'})}catch(e){}},'image/jpeg',.92)}catch(e){}}
+new MutationObserver(function(){if(!document.getElementById('vcm').hidden&&cur&&cur.c&&!cur._p){cur._p=1;vcPrep()}}).observe(document.getElementById('vcm'),{attributes:true,attributeFilter:['hidden']});
+document.getElementById('vcmImg').addEventListener('load',function(){if(cur&&cur.c&&!cur._p){cur._p=1;vcPrep()}});
+document.getElementById('vcmSend').onclick=function(){var h=document.getElementById('vcmHint');var f=cur&&cur.f;
+if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(e){if(e&&e.name!=='AbortError')h.textContent='Could not open sharing. Press and hold the card to save it, then send it from Photos.'});return}
+if(!f&&cur&&cur.c){if(!cur._p){cur._p=1;vcPrep()}h.textContent='One moment, the card is still being made. Tap again.';return}
+h.textContent='This browser cannot send pictures directly. Press and hold the card above to save or share it, or tap "Send as text".'};
 window.vSend=function(t,r){open(t,r)};window.vcOpen=function(c,m){cur={t:'',r:'',c:c,m:m};document.getElementById('vcmImg').src=c.toDataURL('image/jpeg',.92);document.getElementById('vcmHint').textContent='';document.getElementById('vcm').hidden=false};
 var PAL=['#c25b7a','#8e72c0','#d98fa0','#9c5878','#e0806b','#5e1f38','#b28bd0'],SIG=['#a3405f','#6f53a3','#b0566e','#7e3f5d','#b8553f','#5e1f38','#8a5fae'],dd=new Date().getDay();
 var FK='anna.verse.saved';function favs(){try{return JSON.parse(localStorage.getItem(FK)||'[]')||[]}catch(e){return[]}}function favSet(l){try{localStorage.setItem(FK,JSON.stringify(l))}catch(e){}}
