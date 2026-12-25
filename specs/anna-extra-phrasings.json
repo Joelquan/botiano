@@ -1,2 +1,44 @@
-{"conv:age":["How old are you?","What is your age, Anna?","When were you made?","Are you young or old?"],
- "conv:doing":["What are you doing?","What are you up to right now?","How is your day going, Anna?","Are you busy?"]}
+{
+"conv:age": [
+"How old are you?",
+"What is your age, Anna?",
+"When were you made?",
+"Are you young or old?"
+],
+"conv:doing": [
+"What are you doing?",
+"What are you up to right now?",
+"How is your day going, Anna?",
+"Are you busy?"
+],
+"t11": [
+"How do I put up with her habits?",
+"Her habits annoy me",
+"How do I deal with her annoying habits?",
+"Little things she does get on my nerves"
+],
+"t12": [
+"I keep snapping when I'm frustrated",
+"I get angry with her too quickly",
+"I snap at my wife over small things",
+"How do I stop being short with her?"
+],
+"t29": [
+"How do I keep the spark alive in the bedroom?",
+"Our sex life has gone cold",
+"We are not intimate anymore",
+"How do I bring romance back to our bed?"
+],
+"t30": [
+"She turns me down every time",
+"She always says no when I want to be intimate",
+"She is never in the mood",
+"She rejects me in bed"
+],
+"t59": [
+"She doesn't believe in herself",
+"She has no confidence",
+"She thinks she is a bad mother",
+"She feels she is not good enough"
+]
+}

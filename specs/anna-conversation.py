@@ -141,7 +141,7 @@ T=[
 "Ask about it again tomorrow by name. She will remember that you remembered.",
 "Ask if she wants help or a listening ear, then give her the evening off.","Galatians 6:2"),
 ("faithlow","She is dry in her faith",
-"my wife doesn't want to go to church|she stopped praying|she is losing her faith|she is angry with god|my wife is not a christian|she doesn't believe|she won't pray with me|how do i lead my wife spiritually|how do i encourage her faith",
+"my wife doesn't want to go to church|she stopped praying|she is losing her faith|she is angry with god|my wife is not a christian|she doesn't believe in god|she won't pray with me|how do i lead my wife spiritually|how do i encourage her faith",
 ["Do not preach at her. Let her see it in how you speak to her on a bad day.","Pray for her by name every day, quietly.","Ask with real interest: 'What has faith been like for you lately?' and do not correct the answer.","Invite once, lightly, and leave it open. Offer something small: one verse, one short prayer together before sleep."],
 "You do not have to pretend with me. What has it been like for you lately, with God?",
 "Keep your own walk steady and kind. A gentle life says more to her than another invitation.",
@@ -275,7 +275,7 @@ CUE={
 "parenting":r"\b(raise|raising|spoil\w*|disciplin\w+|parenting|strict)\b.*\b(kids?|child\w*|son|daughter|boys?|girls?)\b|\b(kids?|child\w*|son|daughter)\b.*\b(disagree|fight|undermin\w+|strict|spoil\w*)",
 "forgotdate":r"\b(i|i have) (\w+ )?(forgot\w*|missed)\b|\blet her down|hurt her feelings|disappointed (her|my wife)|messed up\b",
 "herwork":r"\b(her (boss|job|manager|coworker\w*|colleague\w*)|got fired|lost her job|bad day|hard day|rough day|at work today|work was)\b",
-"faithlow":r"\b(church|her faith|pray with me|not a christian|does not believe|angry (at|with) god|stopped praying)\b",
+"faithlow":r"\b(church|her faith|pray with me|not a christian|does not believe in (god|jesus|christ)|angry (at|with) god|stopped praying)\b",
 "badfight":r"\b(argument|argue\w*|arguing|big fight|fighting|we fought|fight (last|every|all)|getting along|not spoken|not speaking|at odds|tense)\b",
 "goodmood":r"\b(she|wife|it)\b.*\b(great mood|good mood|so happy|happy today|loved (it|the|my)|liked (it|the|my)|smiled|worked|delighted|thrilled)\b",
 }
