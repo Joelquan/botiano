@@ -64,17 +64,6 @@
  ],
  "redirects": [
   {
-   "source": "/",
-   "has": [
-    {
-     "type": "host",
-     "value": "anna.botiano.com"
-    }
-   ],
-   "destination": "/anna/",
-   "permanent": false
-  },
-  {
    "source": "/anna/app",
    "destination": "/anna/app/",
    "permanent": false
