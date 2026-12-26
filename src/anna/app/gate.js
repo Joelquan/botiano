@@ -36,7 +36,7 @@
     var put = function(){
       if (document.getElementById('botianoSend')) return;
       var d = document.createElement('div'); d.id = 'botianoSend';
-      d.setAttribute('style', 'position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:99998;background:#471429;color:#fff;border-radius:18px;padding:16px 16px 14px;font-family:system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)');
+      d.setAttribute('style', 'position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:99997;background:#471429;color:#fff;border-radius:18px;padding:16px 16px 14px;font-family:system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)');
       d.innerHTML = '<div style="font-weight:700;font-size:1rem;margin-bottom:4px">Anna is yours.</div><div style="font-size:.88rem;line-height:1.45;opacity:.9;margin-bottom:12px">Want her on your other phone or iPad too? Send yourself your link. Each purchase opens on two phones.</div><div style="display:flex;gap:8px"><button type="button" id="bsGo" style="flex:1;background:#e9c46a;color:#471429;border:0;border-radius:999px;padding:11px;font-weight:700;font-size:.92rem">Send to my other phone</button><button type="button" id="bsNo" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:11px 16px;font-weight:600;font-size:.92rem">Not now</button></div>';
       document.body.appendChild(d);
       document.getElementById('bsGo').addEventListener('click', function(){ sendLink(); d.remove(); });
