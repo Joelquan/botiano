@@ -1,7 +1,7 @@
 // Botiano purchase check. Confirms a Stripe Checkout session was paid, for which specialist,
 // and that it is not opened on more phones than the purchase allows.
 // Needs STRIPE_SECRET_KEY set in Vercel.
-// Each product's Stripe Payment Link or Price carries metadata: specialist=anna|caroline
+// Each product (or its price) carries metadata: specialist=anna|caroline
 //
 // Phone limit: the phones that opened a purchase are kept in Stripe itself, on the payment's
 // metadata (key "phones", "id:days,id:days"), so no extra database is needed.
@@ -42,10 +42,11 @@ module.exports = async (req, res) => {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return res.status(503).json({ ok: false, why: 'payments not set up yet' });
   try {
-    const s = await stripe(key, 'checkout/sessions/' + id + '?expand[]=line_items.data.price&expand[]=payment_intent.latest_charge');
+    const s = await stripe(key, 'checkout/sessions/' + id + '?expand[]=line_items.data.price.product&expand[]=payment_intent.latest_charge');
     if (!s) return res.status(404).json({ ok: false, why: 'purchase not found' });
     const paid = s.payment_status === 'paid' || s.payment_status === 'no_payment_required';
-    const tags = [s.metadata && s.metadata.specialist].concat(((s.line_items && s.line_items.data) || []).map(li => li.price && li.price.metadata && li.price.metadata.specialist));
+    const tags = [s.metadata && s.metadata.specialist].concat(((s.line_items && s.line_items.data) || []).map(li => li.price && li.price.metadata && li.price.metadata.specialist))
+      .concat(((s.line_items && s.line_items.data) || []).map(li => li.price && li.price.product && typeof li.price.product === 'object' && li.price.product.metadata && li.price.product.metadata.specialist));
     if (!paid) return res.status(402).json({ ok: false, why: 'not paid' });
     if (!tags.includes(want)) return res.status(403).json({ ok: false, why: 'different specialist' });
 
