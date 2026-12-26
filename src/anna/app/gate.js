@@ -2,7 +2,7 @@
    After paying, Stripe returns the buyer to <app>/?session_id=cs_...;
    the check confirms the payment once, then the phone remembers it. */
 (function(){
-  var ON = false;
+  var ON = true;
   var app = (document.currentScript && document.currentScript.dataset.specialist) || '';
   var SHOP = { anna: '/anna/', caroline: '/caroline/' }[app] || '/';
   var KEY = 'botiano.owned.' + app;
