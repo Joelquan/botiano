@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "/anna/", "permanent": false },
+    { "source": "/caroline/:path*", "destination": "/anna/", "permanent": false },
+    { "source": "/caroline", "destination": "/anna/", "permanent": false }
+  ]
+}
