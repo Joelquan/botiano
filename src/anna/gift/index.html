@@ -14,7 +14,7 @@
 </div><div><img id="p" alt="Your gift card"><canvas id="v" width="1080" height="1350"></canvas></div></div></div>
 <script src="qrcode.js"></script><script>
 /* Stripe sends the buyer back here with ?session_id=cs_...; the card's QR and link then carry it, and Anna confirms it when he opens her. */
-var PAY='';/* gift payment link goes here when Stripe is live */
+var PAY='https://buy.stripe.com/eVqaEZedcaWa2130y5enS04';
 var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search),sid=q.get('session_id')||'',paid=false,K='anna.gift.v1',NOTES=['I got us something. One small thing a day, for you and me.','Merry Christmas, my love. This one is for the two of us.','Happy New Year. Let us make 2027 our best year yet.','You already love me well. This is a little help for the busy days.'];
 var LINK=location.origin+'/anna/app/'+(sid?'?session_id='+encodeURIComponent(sid):'');
 var d={};try{d=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}$('to').value=d.to||'';$('from').value=d.from||'';$('note').value=d.note||NOTES[0];

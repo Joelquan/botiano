@@ -37,7 +37,7 @@ module.exports = async (req, res) => {
   const id = String((req.query && req.query.session_id) || '');
   const want = String((req.query && req.query.specialist) || '');
   const phone = String((req.query && req.query.device) || '');
-  if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id) || !OK.includes(want) || !/^[a-z0-9]{16,40}$/.test(phone))
+  if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(id) || !OK.includes(want) || (phone && !/^[a-z0-9]{16,40}$/.test(phone)))
     return res.status(400).json({ ok: false, why: 'bad request' });
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return res.status(503).json({ ok: false, why: 'payments not set up yet' });
@@ -57,9 +57,14 @@ module.exports = async (req, res) => {
     if (holder.metadata && holder.metadata.revoked === 'yes') return res.status(403).json({ ok: false, why: 'refunded' });
     if (pi && (pi.status === 'canceled' || (pi.latest_charge && typeof pi.latest_charge === 'object' && pi.latest_charge.refunded))) return res.status(403).json({ ok: false, why: 'refunded' });
 
+    // The gift page only checks that the gift was paid. It does not take one of his phones,
+    // and it does not show the giver's name inside his copy.
+    const gift = (s.metadata && s.metadata.gift === 'yes');
+    if (!phone) return res.status(200).json({ ok: true, specialist: want, name: '' });
+
     const today = Math.floor(Date.now() / DAY);
     let phones = readPhones(holder.metadata && holder.metadata.phones);
-    const name = String((s.customer_details && s.customer_details.name) || '').trim().split(/\s+/)[0].slice(0, 30);
+    const name = gift ? '' : String((s.customer_details && s.customer_details.name) || '').trim().split(/\s+/)[0].slice(0, 30);
     const done = () => res.status(200).json({ ok: true, specialist: want, name });
 
     if (phones.some(p => p.id === phone)) return done();
