@@ -2,12 +2,13 @@
 // last four digits of his card, using Stripe only. (Paid with Link, Klarna, Cash App or another way
 // that has no card digits: his billing ZIP or postal code instead.)
 // Wrong codes are counted on the payment itself in Stripe, so guessing stops after MAX_WRONG a day.
-// It hands back the purchase code; api/verify.js then does every real check (paid, refunded,
-// two-phone limit) exactly as it does for the link he got after paying.
+// It gives this phone a place and hands back the purchase code; api/verify.js then does its usual checks.
+// A cleared browser looks like a new phone, so a proven buyer always gets in: if both places are
+// taken, this phone takes the oldest one. Never more than two phones are active at once.
 // Uses the same STRIPE_SECRET_KEY as verify.js. No other service, no database.
 const OK = ['anna', 'caroline'];
 const TRIES = 8, WINDOW = 10 * 60000; // slows down guessing: tries per address per 10 minutes
-const MAX_WRONG = 8, DAY = 86400000;
+const LIMIT = 2, MAX_WRONG = 8, DAY = 86400000;
 const seen = new Map();
 
 function tooMany(ip) {
@@ -91,11 +92,17 @@ module.exports = async (req, res) => {
       }
       const p = phones(meta);
       // Best first: one this phone already opened, then one with room, then his own over a gift.
-      good.push({ id: s.id, rank: (p.includes(phone) ? 0 : 10) + (p.length < 2 ? 0 : 5) + (s.metadata && s.metadata.gift === 'yes' ? 1 : 0) });
+      good.push({ id: s.id, path: pi ? 'payment_intents/' + pi.id : 'checkout/sessions/' + s.id, list: String(meta.phones || '').split(',').filter(Boolean), rank: (p.includes(phone) ? 0 : 10) + (p.length < LIMIT ? 0 : 5) + (s.metadata && s.metadata.gift === 'yes' ? 1 : 0) });
     }
     if (!good.length) return res.status(404).json({ ok: false, why: 'no match' });
     good.sort((x, y) => x.rank - y.rank);
-    return res.status(200).json({ ok: true, session_id: good[0].id });
+    const g = good[0];
+    if (!g.list.some(x => x.split(':')[0] === phone)) {
+      while (g.list.length >= LIMIT) g.list.shift();
+      g.list.push(phone + ':' + Math.floor(Date.now() / DAY));
+      await stripe(key, g.path, { 'metadata[phones]': g.list.join(',') });
+    }
+    return res.status(200).json({ ok: true, session_id: g.id });
   } catch (e) {
     return res.status(502).json({ ok: false, why: 'could not reach payments' });
   }

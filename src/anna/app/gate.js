@@ -79,9 +79,9 @@
     var last = 0; try { last = parseInt(localStorage.getItem(CKEY) || '0', 10) || 0; } catch(e) {}
     if (!last) { last = Date.now(); try { localStorage.setItem(CKEY, String(last)); } catch(e) {} }
     var overdue = Date.now() - last > GRACE * 86400000;
-    var lockOut = function(title, body){
+    var lockOut = function(title, body, mine){
       try { localStorage.removeItem(KEY); localStorage.removeItem(NKEY); localStorage.removeItem(CKEY); } catch(e) {}
-      var go = function(){ var l = document.getElementById('botianoLic'); if (l) l.remove(); screen(title, body, ['See her in the shop', SHOP]); };
+      var go = function(){ var l = document.getElementById('botianoLic'); if (l) l.remove(); var d = screen(title, body, ['See her in the shop', SHOP]); if (mine) restoreLink(d, 'I bought her. Move her here'); };
       document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go();
     };
     var needNet = function(){
@@ -94,7 +94,7 @@
         var j = x.j || {};
         if (j.ok) { try { localStorage.setItem(CKEY, String(Date.now())); if (j.name) localStorage.setItem(NKEY, j.name); } catch(e) {} var g = document.getElementById('botianoGate'); if (g) g.remove(); return; }
         if (j.why === 'refunded') return lockOut('This purchase was refunded', 'Anna was refunded, so she is locked on this phone. If that is a mistake, reply to your receipt email. You are welcome back any time.');
-        if (j.why === 'phone limit') return lockOut('Anna is on two other phones', 'Each purchase opens Anna on two phones, and this one is no longer one of them. If this is your phone, reply to your receipt email and we will move her back.');
+        if (j.why === 'phone limit') return lockOut('Anna is on two other phones', 'Each purchase opens Anna on two phones, and this one is no longer one of them. If you bought her, tap the line below to bring her back.', true);
         if (j.why === 'purchase not found' || j.why === 'different specialist' || j.why === 'not paid') return lockOut('We could not confirm this purchase', 'Reply to your receipt email and we will sort it out.');
         // Payments down or not set up: keep working, but still honour the monthly check-in.
         if (overdue && x.s !== 503) needNet();
@@ -112,10 +112,10 @@
   }
   // "Already bought?" For a buyer who lost his browser or changed phone: he types the email he
   // paid with and his card's last four digits, Stripe finds the purchase, and the normal check (two phones, refunds) does the rest.
-  function restoreLink(d){
+  function restoreLink(d, words){
     if (!d) return;
     var a = document.createElement('a');
-    a.href = '#'; a.id = 'botianoRestore'; a.textContent = 'Already bought? Open her here';
+    a.href = '#'; a.id = 'botianoRestore'; a.textContent = words || 'Already bought? Open her here';
     a.setAttribute('style', 'margin-top:20px;padding:10px;color:#5e1f38;font-weight:700;text-decoration:underline');
     a.addEventListener('click', function(ev){ ev.preventDefault(); restoreForm(); });
     d.appendChild(a);
@@ -165,7 +165,7 @@
       .then(function(j){
         settled = true;
         if (j && j.ok) unlock(j.name);
-        else if (j && j.why === 'phone limit') screen('Already on ' + (j.limit || 2) + ' phones', 'Each purchase opens Anna on ' + (j.limit || 2) + ' phones. If you have a new phone, it can take the place of your old one in ' + j.wait + ' day' + (j.wait === 1 ? '' : 's') + '. Need it sooner? Reply to your receipt email and we will move it for you.', ['Back to the shop', SHOP]);
+        else if (j && j.why === 'phone limit') restoreLink(screen('Already on ' + (j.limit || 2) + ' phones', 'Each purchase opens Anna on ' + (j.limit || 2) + ' phones. If you bought her, tap the line below to move her to this one.', ['Back to the shop', SHOP]), 'I bought her. Move her here');
         else if (j && j.why === 'refunded') screen('This purchase was refunded', 'This link no longer opens Anna. If that is a mistake, reply to your receipt email.', ['Back to the shop', SHOP]);
         else restoreLink(screen('We could not confirm this purchase', 'If you just paid, wait a minute and open this page again, or write to support@botiano.com and we will sort it out.', ['Back to the shop', SHOP]));
       })
