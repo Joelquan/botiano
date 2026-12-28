@@ -38,4 +38,5 @@ $('send').onclick=function(){blob().then(function(b){var f=new File([b],'A gift 
 $('save').onclick=function(){blob().then(save)};$('print').onclick=function(){window.print()};$('copy').onclick=function(){navigator.clipboard.writeText(LINK).then(function(){say('Link copied.')},function(){say(LINK)})};
 $('buy').onclick=function(){if(PAY)location.href=PAY;else $('bn').textContent='Gift checkout opens very soon. Your card is saved on this phone.'};
 if(sid){$('pre').hidden=true;$('ok').hidden=false;$('ok').textContent='Confirming your gift\u2026';fetch('/api/verify?specialist=anna&session_id='+encodeURIComponent(sid)).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){paid=true;$('done').hidden=false;$('ok').textContent='Thank you. His card is ready.';draw()}else{$('pre').hidden=false;$('ok').textContent='We could not confirm this payment yet. If you just paid, wait a minute and reload.'}}).catch(function(){$('ok').textContent='No connection. Reload when you are online.'})}
-</script></body></html>
+</script><script defer src="/_vercel/insights/script.js"></script>
+</body></html>
