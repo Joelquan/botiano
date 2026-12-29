@@ -72,6 +72,16 @@
    "source": "/caroline/app",
    "destination": "/caroline/app/",
    "permanent": false
+  },
+  {
+   "source": "/caroline",
+   "destination": "/#store",
+   "permanent": false
+  },
+  {
+   "source": "/caroline/",
+   "destination": "/#store",
+   "permanent": false
   }
  ]
 }
