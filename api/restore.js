@@ -87,7 +87,7 @@ module.exports = async (req, res) => {
       const wrong = d === today ? n || 0 : 0;
       if (wrong >= MAX_WRONG) continue;
       if (!proofs(s, pi).includes(code)) {
-        await stripe(key, pi ? 'payment_intents/' + pi.id : 'checkout/sessions/' + s.id, { 'metadata[restore_wrong]': today + ':' + (wrong + 1) });
+        await stripe(key, pi ? 'payment_intents/' + pi.id : 'checkout/sessions/' + s.id, { 'metadata[restore_wrong]': today + ':' + (wrong + 1) }).catch(() => null);
         continue;
       }
       const p = phones(meta);
@@ -100,7 +100,9 @@ module.exports = async (req, res) => {
     if (!g.list.some(x => x.split(':')[0] === phone)) {
       while (g.list.length >= LIMIT) g.list.shift();
       g.list.push(phone + ':' + Math.floor(Date.now() / DAY));
-      await stripe(key, g.path, { 'metadata[phones]': g.list.join(',') });
+      // A free copy has no payment, and Stripe may refuse changes to a finished session: the
+      // purchase is proven above, so open her anyway; the verify step keeps the list on the code.
+      await stripe(key, g.path, { 'metadata[phones]': g.list.join(',') }).catch(() => null);
     }
     return res.status(200).json({ ok: true, session_id: g.id });
   } catch (e) {
