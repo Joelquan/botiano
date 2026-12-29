@@ -64,6 +64,10 @@ module.exports = async (req, res) => {
 
     const today = Math.floor(Date.now() / DAY);
     let phones = readPhones(holder.metadata && holder.metadata.phones);
+    if (!pi && !phones.length && s.discounts && s.discounts[0] && typeof s.discounts[0].promotion_code === 'string') {
+      const pc = await stripe(key, 'promotion_codes/' + s.discounts[0].promotion_code);
+      phones = readPhones(pc && pc.metadata && pc.metadata.phones);
+    }
     const name = gift ? '' : String((s.customer_details && s.customer_details.name) || '').trim().split(/\s+/)[0].slice(0, 30);
     const done = () => res.status(200).json({ ok: true, specialist: want, name });
 
@@ -76,8 +80,22 @@ module.exports = async (req, res) => {
       if (wait > 0) return res.status(409).json({ ok: false, why: 'phone limit', wait, limit: LIMIT });
       phones[0] = { id: phone, d: today };
     }
-    const saved = await stripe(key, path, { 'metadata[phones]': phones.map(p => p.id + ':' + p.d).join(',') });
-    if (!saved) return res.status(502).json({ ok: false, why: 'could not save phone' });
+    const list = { 'metadata[phones]': phones.map(p => p.id + ':' + p.d).join(',') };
+    const saved = await stripe(key, path, list);
+    if (!saved) {
+      // A free copy (a 100% code) has no payment to hold the list, and Stripe may refuse
+      // changes to a finished session. Keep the list on the one-use promotion code instead;
+      // if that is refused too, still open her: the purchase itself is proven above.
+      const promo = !pi && s.discounts && s.discounts[0] && s.discounts[0].promotion_code;
+      if (promo && typeof promo === 'string') {
+        const kept = await stripe(key, 'promotion_codes/' + promo, list);
+        if (!kept) console.log('verify: free copy, phone list not saved', s.id);
+        return done();
+      }
+      console.log('verify: could not save phone list', s.id, pi ? 'pi' : 'session');
+      if (!pi) return done();
+      return res.status(502).json({ ok: false, why: 'could not save phone' });
+    }
     return done();
   } catch (e) {
     return res.status(502).json({ ok: false, why: 'could not reach payments' });
