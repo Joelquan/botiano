@@ -86,7 +86,15 @@ module.exports = async (req, res) => {
       const [d, n] = String(meta.restore_wrong || '').split(':').map(Number);
       const wrong = d === today ? n || 0 : 0;
       if (wrong >= MAX_WRONG) continue;
-      if (!proofs(s, pi).includes(code)) {
+      let proof = proofs(s, pi);
+      // A free copy (100% code) has no card and maybe no ZIP: the free code itself proves it,
+      // whole or its last 4 characters.
+      if (!pi && s.discounts && s.discounts[0] && typeof s.discounts[0].promotion_code === 'string') {
+        const pc = await stripe(key, 'promotion_codes/' + s.discounts[0].promotion_code).catch(() => null);
+        const c = plain(pc && pc.code);
+        if (c.length >= 4) proof = proof.concat([c, c.slice(-4)]);
+      }
+      if (!proof.includes(code)) {
         await stripe(key, pi ? 'payment_intents/' + pi.id : 'checkout/sessions/' + s.id, { 'metadata[restore_wrong]': today + ':' + (wrong + 1) }).catch(() => null);
         continue;
       }
