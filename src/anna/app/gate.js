@@ -125,7 +125,7 @@
     var f = document.createElement('form');
     f.noValidate = true;
     f.setAttribute('style', 'width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px');
-    f.innerHTML = '<label for="brEmail" style="text-align:left;font-weight:700;font-size:.92rem">Email on your receipt</label><input id="brEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" style="width:100%;box-sizing:border-box;border:1px solid #c9a98a;border-radius:14px;background:#fff;color:#2b1b23;padding:14px;font:16px system-ui,sans-serif"><label for="brCode" style="text-align:left;font-weight:700;font-size:.92rem">Last 4 digits of the card you used</label><input id="brCode" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="12" aria-describedby="brHint" style="width:100%;box-sizing:border-box;border:1px solid #c9a98a;border-radius:14px;background:#fff;color:#2b1b23;padding:14px;font:16px system-ui,sans-serif"><p id="brHint" style="margin:-4px 0 4px;text-align:left;font-size:.84rem;line-height:1.45;opacity:.8">Paid with Link, Klarna, Cash App or Amazon Pay? Type your billing ZIP code instead.</p><button type="submit" id="brGo" style="background:#5e1f38;color:#fff;border:0;border-radius:999px;padding:14px 30px;font:700 1rem system-ui,sans-serif">Open Anna</button><p id="brMsg" role="status" style="margin:0;min-height:3em;line-height:1.5;font-size:.95rem"></p><a href="' + SHOP + '" style="color:#5e1f38;font-weight:600">Back to the shop</a>';
+    f.innerHTML = '<label for="brEmail" style="text-align:left;font-weight:700;font-size:.92rem">Email on your receipt</label><input id="brEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" style="width:100%;box-sizing:border-box;border:1px solid #c9a98a;border-radius:14px;background:#fff;color:#2b1b23;padding:14px;font:16px system-ui,sans-serif"><label for="brCode" style="text-align:left;font-weight:700;font-size:.92rem">Last 4 digits of the card you used <span style="font-weight:400;opacity:.75">(free copy: your ZIP code)</span></label><input id="brCode" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="12" aria-describedby="brHint" style="width:100%;box-sizing:border-box;border:1px solid #c9a98a;border-radius:14px;background:#fff;color:#2b1b23;padding:14px;font:16px system-ui,sans-serif"><p id="brHint" style="margin:-4px 0 4px;text-align:left;font-size:.84rem;line-height:1.45;opacity:.8">Paid with Link, Klarna, Cash App or Amazon Pay? Type your billing ZIP code instead.</p><button type="submit" id="brGo" style="background:#5e1f38;color:#fff;border:0;border-radius:999px;padding:14px 30px;font:700 1rem system-ui,sans-serif">Open Anna</button><p id="brMsg" role="status" style="margin:0;min-height:3em;line-height:1.5;font-size:.95rem"></p><a href="' + SHOP + '" style="color:#5e1f38;font-weight:600">Back to the shop</a>';
     d.appendChild(f);
     var inp = document.getElementById('brEmail'), cod = document.getElementById('brCode'), go = document.getElementById('brGo'), msg = document.getElementById('brMsg');
     var help = ' Still stuck? Write to support@botiano.com and we will open her for you.';
@@ -133,7 +133,7 @@
       ev.preventDefault();
       var em = inp.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = 'Please type your full email address.'; inp.focus(); return; }
-      if (cod.value.replace(/[^A-Za-z0-9]/g, '').length < 4) { msg.textContent = 'Please type the last 4 digits of your card.'; cod.focus(); return; }
+      if (cod.value.replace(/[^A-Za-z0-9]/g, '').length < 4) { msg.textContent = 'Please type the last 4 digits of your card, or your ZIP code for a free copy.'; cod.focus(); return; }
       go.disabled = true; go.textContent = 'Looking\u2026'; msg.textContent = '';
       var back = function(t){ go.disabled = false; go.textContent = 'Open Anna'; msg.textContent = t; };
       fetch('/api/restore', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, code: cod.value, specialist: app, device: dev }) })
@@ -141,7 +141,7 @@
         .then(function(j){
           if (j && j.ok && /^cs_(test|live)_[A-Za-z0-9]+$/.test(j.session_id || '')) { location.replace(location.pathname + '?session_id=' + encodeURIComponent(j.session_id)); return; }
           var w = j && j.why;
-          if (w === 'no match') back('Those two do not match a purchase of Anna. Check the email on your receipt and the card digits, then try again.' + help);
+          if (w === 'no match') back('Those two do not match a purchase of Anna. Check the email on your receipt and the card digits (or ZIP code for a free copy), then try again.' + help);
           else if (w === 'too many tries') back('That is a lot of tries. Please wait ten minutes and try again.' + help);
           else back('We could not check just now. Please try again in a minute.' + help);
         })
