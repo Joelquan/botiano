@@ -70,7 +70,7 @@
     var drop = function(){ var m = document.querySelector('link[rel="manifest"]'); if (m && /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) m.remove(); };
     drop(); document.addEventListener('DOMContentLoaded', drop);
   }
-  try { var own = localStorage.getItem(KEY); if (own) { carry(own); licensed(); recheck(own); return; } } catch(e) {}
+  try { var own = localStorage.getItem(KEY); if (own && (!sid || sid === own)) { carry(own); licensed(); recheck(own); return; } } catch(e) {}
   // Quiet check-in on every open with internet: is this purchase still paid, and is this phone
   // still one of the allowed ones? Offline she keeps working, but she must check in once
   // every GRACE days, so a refund or a copied phone cannot keep her by staying offline.
