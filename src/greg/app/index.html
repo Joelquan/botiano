@@ -1,0 +1,1009 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><script src="gate.js" data-specialist="greg"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Greg">
+<title>Greg, Porn-Freedom Specialist</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#17191d">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--char:#17191d;--slate:#2e3a46;--slate2:#3c4c5c;--amber:#d9a441;--amber2:#b9862f;--paper:#f4f1ea;--ink:#23272c;--line:#ddd5c4;--bubble:#e7edf2;--card:#fff;--soft:#5c665f;--gold:#d9a441;--navy:#2e3a46}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:var(--char);color:var(--ink)}
+#app{max-width:560px;margin:0 auto;background:var(--paper);min-height:100vh;display:flex;flex-direction:column}
+header{color:var(--ink);padding:22px 16px 4px;text-align:center}
+header img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--amber)}
+header img.tk{box-shadow:0 0 0 5px rgba(217,164,65,.35)}
+header h1{margin:10px 0 0;font-size:34px;line-height:1.1}header p{margin:2px 0 0;color:var(--amber2);font-weight:700;font-size:1rem}header .hline{color:var(--soft);font-weight:400;font-size:15px;margin-top:4px}
+nav{display:flex;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);margin:14px 0}nav button{flex:1;background:none;border:0;border-top:3px solid transparent;color:var(--soft);padding:10px 2px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav button.on{color:var(--ink);border-top-color:var(--amber)}
+main{flex:1;padding:14px}section{display:none}section.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+button.act{background:var(--slate);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-family:inherit;font-size:14px}
+button.amber{background:var(--amber);color:#241a04;font-weight:bold}
+button.urge{width:100%;background:var(--amber);color:#241a04;border:0;border-radius:12px;padding:18px;font-size:19px;font-weight:bold;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(185,134,47,.4)}
+input,select,textarea{width:100%;padding:8px;margin:4px 0 10px;border:1px solid #c6bda6;border-radius:6px;font-family:inherit;font-size:14px}
+label{font-size:13px;font-weight:bold;color:var(--slate)}
+.chat{margin-top:24px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.ctop{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.ctop span{color:var(--soft);font-size:14px}
+.vbtn{background:none;border:0;color:var(--soft);font-weight:600;cursor:pointer;min-height:36px;font-family:inherit}
+.vbtn[aria-pressed='true']{color:var(--amber2)}
+.msgs{padding:18px 14px 6px;min-height:240px;max-height:52vh;overflow-y:auto}
+.msg{display:flex;gap:9px;margin-bottom:14px}
+.msg .av{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
+.bub{background:var(--bubble);border-radius:4px 14px 14px 14px;padding:10px 14px;max-width:82%;font-size:16px;white-space:pre-line}
+.msg.user{flex-direction:row-reverse}
+.msg.user .bub{background:var(--navy);color:#fff;border-radius:14px 4px 14px 14px}
+.tools{display:flex;gap:6px;margin-top:8px}
+.mini{border:1px solid var(--line);background:#fff;color:var(--soft);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:600;cursor:pointer;min-height:32px;font-family:inherit}
+.src{display:block;margin-top:6px;font-size:12.5px;color:var(--amber2);font-weight:600}
+.cbar{padding:6px 14px 12px}
+.cbtn{width:100%;display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--gold);color:var(--ink);border-radius:12px;padding:11px 15px;font-size:16px;font-weight:700;min-height:52px;text-align:left;cursor:pointer;font-family:inherit}
+.cbtn svg{flex:none;color:var(--amber2)}
+.cbtn .sub{display:block;font-size:13px;font-weight:500;color:var(--soft);margin-top:1px}
+.cbtn .chev{margin-left:auto;color:var(--soft);font-size:22px;font-weight:400;flex:none}
+.trow{display:none;align-items:center;gap:10px;margin-top:9px;background:var(--bubble);border-radius:10px;padding:8px 12px}
+.trow.show{display:flex}
+.ttxt{font-size:13.5px;line-height:1.35}
+.ttxt b{color:var(--amber2)}
+.tclr{margin-left:auto;flex:none;background:#fff;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:600;cursor:pointer;min-height:32px;font-family:inherit}
+.comp{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.comp input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font:inherit;min-height:46px;background:transparent;color:var(--ink);margin:0;width:auto}
+.comp button{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 20px;font-weight:700;cursor:pointer;min-height:46px;font-family:inherit}
+.cfoot{display:flex;gap:16px;align-items:center;padding:0 14px 12px}
+.cfoot label{color:var(--soft);font-size:14px;font-weight:600;cursor:pointer}
+.fst{color:var(--soft);font-size:13.5px}
+.cov{position:fixed;inset:0;background:rgba(10,14,24,.74);display:none;align-items:flex-end;justify-content:center;z-index:70}
+.cov.open{display:flex}
+.csheet{background:#fff;color:var(--ink);width:min(560px,100vw);max-height:88vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:20px 18px 28px}
+@media (min-width:640px){.cov{align-items:center;padding:18px}.csheet{border-radius:18px}}
+.chead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.chead h2{font-family:Georgia,serif;font-size:23px;margin:0;line-height:1.15}
+.cclose{background:var(--card);border:1px solid var(--line);border-radius:50%;width:38px;height:38px;font-size:19px;color:var(--soft);flex:none;cursor:pointer}
+.csub{color:var(--soft);font-size:14.5px;margin:6px 0 15px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media (max-width:380px){.cgrid{grid-template-columns:1fr}}
+.catb{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;text-align:left;color:var(--ink);min-height:60px;cursor:pointer;font-family:inherit}
+.catb .cic{width:37px;height:37px;flex:none;border-radius:50%;background:var(--bubble);display:flex;align-items:center;justify-content:center;color:var(--navy);font-weight:700}
+.catb .cnm{font-weight:700;font-size:15px;line-height:1.25}
+.catb .cct{display:block;font-weight:500;font-size:12.5px;color:var(--soft);margin-top:1px}
+.cback{background:none;border:0;color:var(--amber2);font-weight:700;font-size:15px;padding:6px 0 2px;min-height:40px;cursor:pointer;font-family:inherit}
+.ilist{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.itemb{display:flex;align-items:center;gap:10px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px;text-align:left;color:var(--ink);font-size:15.5px;font-weight:600;min-height:50px;line-height:1.35;cursor:pointer;font-family:inherit}
+.itemb .go{margin-left:auto;color:var(--soft);flex:none;font-size:19px}
+.gatecard{border-top:4px solid var(--amber)}
+.rs-hero{background:#fdfaf2;color:var(--ink);overflow:hidden;border-radius:14px;box-shadow:0 10px 30px rgba(23,25,29,.16)}
+.rs-hero-text{padding:34px 26px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.rs-hi{font-size:15px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin:0}
+.rs-name{font-size:42px;font-weight:900;line-height:1.02;margin:6px 0 0}
+.rs-name span{color:var(--amber2)}
+.rs-role{background:var(--slate);color:#f4f1ea;padding:5px 11px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:13px 0 0}
+.rs-line{margin:14px 0 0;color:#5c665f;font-size:14px;line-height:1.5}
+.rs-download{margin-top:18px;background:var(--slate);color:#f4f1ea;border:0;border-radius:999px;padding:11px 22px;font-weight:800;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;min-height:44px;font-family:inherit}
+.rs-hero-photo img{width:100%;height:260px;object-fit:cover;object-position:50% 18%;display:block}
+.rs-about{background:#f7f2e7;color:var(--ink);overflow:hidden;border-radius:14px;margin-top:20px;box-shadow:0 10px 30px rgba(23,25,29,.16)}
+.rs-about-main{padding:20px 18px 24px}
+.rs-titlebox{border:1.5px solid #c9bda6;padding:11px 6px 13px;text-align:center}
+.rs-titlebox h2{font-size:29px;font-weight:900;letter-spacing:.02em;margin:0}
+.rs-intro{margin-top:13px;font-size:14.5px;color:#4a4234}
+.rs-mid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:14px}
+.rs-stats{display:grid;grid-template-columns:1fr 1fr;background:var(--char)}
+.rs-stat{padding:16px 6px 12px;text-align:center;border:.5px solid rgba(244,241,234,.16)}
+.rs-num{display:block;font-size:29px;font-weight:900;line-height:1;color:var(--amber)}
+.rs-lab{display:block;margin-top:6px;font-size:9.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#f4f1ea;line-height:1.4}
+.rs-what h3{font-size:15px;font-weight:800;margin:0 0 6px}
+.rs-do{display:flex;gap:10px;align-items:flex-start;width:100%;background:none;border:0;text-align:left;padding:6px 2px;color:var(--ink);cursor:pointer;font:inherit}
+.rs-do .ic{color:var(--amber2);flex:none;display:flex;margin-top:1px;font-weight:900}
+.rs-do b{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.rs-do .ln{display:block;font-size:12.5px;color:#5c665f;margin-top:1px;line-height:1.35}
+@media (max-width:520px){.rs-titlebox h2{font-size:22px}}
+.small{font-size:12px;color:#5c665f}.logline{border-bottom:1px solid #e7e0cd;padding:6px 0;font-size:13px}
+.big{font-size:30px;font-weight:bold;color:var(--slate)}
+#urgeScr{position:fixed;inset:0;background:var(--char);color:#f4f1ea;z-index:8;display:none;padding:22px 18px;overflow:auto}
+#urgeScr .step{font-size:19px;line-height:1.55;margin:16px 0}
+#urgeScr .clock{font-size:44px;color:var(--amber);text-align:center;font-weight:bold}
+.chk{display:block;font-weight:normal;margin:2px 0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 4px}.tile{background:#fff;border:1px solid var(--line);border-top:3px solid var(--amber);border-radius:10px;padding:10px}.tile .tic{font-size:19px;font-weight:bold;color:var(--amber2)}.tile b{display:block;margin:2px 0;font-size:14.5px;color:var(--slate)}.tile span{font-size:12px;color:#5c665f;line-height:1.35;display:block}.strip{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}.strip span{background:var(--slate);color:#e8eef2;font-size:11.5px;padding:5px 10px;border-radius:20px}
+.chk input{width:auto;margin-right:7px}
+</style></head><body>
+<div id="urgeScr"><h2 style="color:var(--amber)">Urge Help</h2>
+<div class="clock" id="urgeClock">5:00</div>
+<div class="step" id="urgeStep">Stand up. Phone face down, in another room. Breathe in for four counts, out for six.</div>
+<p style="color:#aeb9c2;font-size:13px">The wave rises, peaks, and falls. Stay with the steps. You are not fighting forever, only these minutes.</p>
+<button class="act amber" id="urgeStood">I am through the worst</button>
+<button class="act" id="urgeFell" style="background:#5c2e2e">I fell</button>
+<button class="act" id="urgeEnd" style="background:var(--slate2)">End</button></div>
+<div id="app"><header id="mainHead" style="display:none"><img id="face" src="assets/face-greg.webp" alt="Greg"><h1>Greg</h1><p>Porn-Freedom Specialist, for men</p><p class="hline">For men who want freedom from pornography, one day at a time.</p></header>
+<main>
+
+<section id="s-chat"><div class="chat" id="chatPanel"><div class="ctop"><span>Ask me anything</span><button class="vbtn" id="vtog" type="button" aria-pressed="false">Voice off</button></div><div class="msgs" id="chatlog"></div><div class="cbar"><button class="cbtn" id="cbtn" type="button"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.2 9.6c-1.5-1.05-2.3-1.85-2.3-2.8 0-.7.55-1.25 1.2-1.25.45 0 .9.25 1.1.62.2-.37.65-.62 1.1-.62.65 0 1.2.55 1.2 1.25 0 .95-.8 1.75-2.3 2.8z"/><path d="M2.8 13.4c1.9.3 3.6 1.1 5 2.3l1.4 1.2c1 .85 2.2 1.3 3.5 1.3h4.6c1.2 0 2.2-1 2.2-2.2 0-.55-.2-1.05-.55-1.45"/><path d="M13.2 11.6l5.75 2.95"/><path d="M2.8 13.4v6.8h4.4v-3.5"/></svg><span>What Greg can do<span class="sub">Browse by category, pick the thing you need</span></span><span class="chev" aria-hidden="true">&#8250;</span></button><div class="trow" id="trow"><span class="ttxt" id="ttxt"></span><button type="button" class="tclr" id="tclr">Clear</button></div></div><form class="comp" id="comp"><input id="chatin" type="text" autocomplete="off" placeholder="Ask Greg anything..." aria-label="Ask Greg a question"><button type="submit" id="askBtn">Ask</button></form><div class="cfoot"><span class="fst" id="chatStatus">Private. Nothing you write leaves this phone.</span><span class="fst" id="vnote"></span></div></div></section>
+<nav>
+<button data-t="home" class="on">Home</button><button data-t="chat">Chat</button><button data-t="task"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.2 9.6c-1.5-1.05-2.3-1.85-2.3-2.8 0-.7.55-1.25 1.2-1.25.45 0 .9.25 1.1.62.2-.37.65-.62 1.1-.62.65 0 1.2.55 1.2 1.25 0 .95-.8 1.75-2.3 2.8z"/><path d="M2.8 13.4c1.9.3 3.6 1.1 5 2.3l1.4 1.2c1 .85 2.2 1.3 3.5 1.3h4.6c1.2 0 2.2-1 2.2-2.2 0-.55-.2-1.05-.55-1.45"/><path d="M13.2 11.6l5.75 2.95"/><path d="M2.8 13.4v6.8h4.4v-3.5"/></svg><span>Task</span></button><button data-t="activities"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.1 3.6c1.55 0 2.6 1.75 2.6 3.9 0 1.75-.6 2.95-1.35 3.8-.45.5-.9.85-1.25.85-.95 0-1.75-1.35-1.95-3.2C5.95 6.4 6.55 3.6 8.1 3.6z"/><path d="M15.9 10.4c1.55 0 2.6 1.75 2.6 3.9 0 1.75-.6 2.95-1.35 3.8-.45.5-.9.85-1.25.85-.95 0-1.75-1.35-1.95-3.2-.2-2.55.4-5.35 1.95-5.35z"/></svg><span>Activities</span></button><button data-t="feeding">Feeding</button><button data-t="freedom">Freedom</button>
+</nav>
+<section id="s-home" class="on">
+<div class="rs-hero"><div class="rs-hero-photo"><img id="rsHeroImg" src="assets/face-greg.webp" alt="Greg, Porn-Freedom Specialist"></div><div class="rs-hero-text"><p class="rs-hi">Meet Greg.</p><h2 class="rs-name">I'M <span>GREG</span></h2><p class="rs-role">Porn-Freedom Specialist</p><p class="rs-line">For men who want freedom from pornography, one day at a time.</p><button class="rs-download" type="button" data-rv="chat">Talk to Greg</button></div></div>
+<div class="rs-about"><div class="rs-about-main"><div class="rs-titlebox"><h2>ABOUT GREG</h2></div><p class="rs-intro">I'm <b>Greg</b>, Porn-Freedom Specialist.</p><div class="rs-mid"><div class="rs-stats"><div class="rs-stat"><span class="rs-num">55</span><span class="rs-lab">Topics of help</span></div><div class="rs-stat"><span class="rs-num">8</span><span class="rs-lab">Categories</span></div><div class="rs-stat"><span class="rs-num">5</span><span class="rs-lab">Minutes of Urge Help</span></div><div class="rs-stat"><span class="rs-num">1</span><span class="rs-lab">App, yours forever</span></div></div><div class="rs-what"><h3>What I Do</h3><button type="button" class="rs-do" data-rv="urge"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.8V13l2.4 1.8"/><path d="M9.8 2.8h4.4M12 5.3V2.8"/></svg></span><span><b>Urge Help</b><span class="ln">A five minute timer with paced steps for the moment itself.</span></span></button><button type="button" class="rs-do" data-rv="freedom"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span><b>Trigger Map</b><span class="ln">Your states, times, places and devices, mapped while calm.</span></span></button><button type="button" class="rs-do" data-rv="freedom"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg></span><span><b>Clean Restart</b><span class="ln">Confess, clear the path, one next step. The same day.</span></span></button><button type="button" class="rs-do" data-rv="chat"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/></svg></span><span><b>Answers</b><span class="ln">Written answers across 8 areas of this one fight.</span></span></button><button type="button" class="rs-do" data-rv="home"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span><b>Daily Walk</b><span class="ln">Check in every day, days clean counted if you want them.</span></span></button></div></div></div></div>
+<div id="gate" class="card gatecard"><h2>Before we begin</h2>
+<p><b>Greg is a program, not a man.</b> He is not a pastor, not a therapist, and not an accountability partner. He gives self-help and Scripture companionship for one fight: freedom from pornography. He does not diagnose or treat anything.</p>
+<p><b>If you are in danger of harming yourself, stop and call or text 988</b> (US Suicide and Crisis Lifeline) before anything here. Greg carries that line inside him at all times, offline.</p>
+<p><b>Nothing you write leaves this phone.</b> Greg has no account, no server, and no way to report to anyone. He cannot filter your devices or block anything; the clearing checklist in Freedom lists changes you make yourself.</p>
+<p>Your record lives in this app on this device: <b>keep a copy of your backup off the phone</b>, because a lost phone with no backup means a lost record.</p>
+<p>Greg will never help you hide wrongdoing from your wife, your church, or the law. If you tell him about a minor, or about coercion or abuse, he will stop and direct you to tell a pastor or counsellor and seek lawful help.</p>
+<button class="act amber" id="agreeBtn">I understand. Begin</button></div>
+<button class="urge" id="urgeBtn">URGE HELP, right now</button>
+<div class="tiles">
+<div class="tile"><div class="tic">5 min</div><b>Urge Help</b><span>A five minute timer with paced steps for the moment itself</span></div>
+<div class="tile"><div class="tic">Map</div><b>Trigger map</b><span>Your states, times, places and devices, mapped while calm</span></div>
+<div class="tile"><div class="tic">Rise</div><b>Clean restart</b><span>Confess, clear the path, one next step. The same day</span></div>
+<div class="tile"><div class="tic">55</div><b>Answers</b><span>Written answers across 8 areas of this one fight</span></div>
+<div class="tile"><div class="tic">KJV</div><b>Scripture</b><span>Verses to carry, share, and pray, woven through every answer</span></div>
+<div class="tile"><div class="tic">Daily</div><b>Daily walk</b><span>Check-in every day, days clean counted if you want them</span></div>
+</div>
+<div class="strip"><span>Works fully offline</span><span>Nothing leaves your phone</span><span>No account, ever</span></div>
+<div class="card"><h3>Today's check-in</h3><div id="hCheck">Not checked in yet today.</div>
+<p><button class="act amber" id="ckVictory">Victory</button> <button class="act" id="ckSetback">Setback</button></p></div>
+<div class="card" id="hDaysCard" style="display:none"><h3>Days clean</h3><div class="big" id="hDays">0</div><div class="small">Counted from the start date in your Freedom tab. It counts days walked, including today.</div></div>
+<div class="card"><h3>A verse to carry</h3><p>“There hath no temptation taken you but such as is common to man: but God is faithful, who will not suffer you to be tempted above that ye are able; but will with the temptation also make a way to escape, that ye may be able to bear it.” (1 Corinthians 10:13</p></div>
+<div class="card"><h3>Your next step</h3><div id="hTask">No task set. Your restart and your plan write here.</div></div></section>
+<section id="s-task"><div class="card"><h3>One step at a time</h3><div id="taskNow" class="small">No task set.</div>
+<input id="taskin" placeholder="One small step, e.g. phone charges in the kitchen from tonight"><button class="act" id="taskSet">Set this task</button>
+<div id="taskCheck" style="display:none"><p>Delayed check-in: how did it go?</p><button class="act" data-ck="Yes">Yes</button> <button class="act" data-ck="Partly">Partly</button> <button class="act" data-ck="No">No</button></div>
+<button class="act amber" id="taskDone" style="display:none">Mark done</button></div></section>
+<section id="s-activities"><div class="card"><h3>Activities: a true log</h3><div id="actlog"></div></div></section>
+<section id="s-feeding"><div class="card"><h3>Feeding</h3><p class="small">Greg is complete without any pack. Updates are free, always. Feed a pack file (.json) below. A pack that does not open cleanly is refused whole: nothing half-loads.</p>
+<p class="small">Picture guide: 1) Tap Choose file. 2) Pick the pack file from your downloads. 3) Greg confirms the pack name when it loads.</p>
+<input type="file" id="feedFile" accept=".json,application/json"><div id="feedMsg"></div>
+<h4>Free: Freedom Basics booklet</h4><details><summary>Read in place</summary>
+<p><b>The urge steps.</b> 1) Name it: this is an urge, not a command. 2) Stand and change the place. 3) Phone face down in another room. 4) Breathe in for four, out for six. 5) Ride five minutes; the wave falls. 6) Call a brother if it is still loud.</p>
+<p><b>Trigger map worksheet.</b> Write four lines: the states that set me off (bored, stressed, lonely, angry, tired); my danger times; my danger places and devices; my first three moves. Keep it in the Freedom tab and read it on ordinary mornings.</p>
+<p><b>The restart page.</b> After a fall: confess to God in plain words (1 John 1:9). Name the door you used and close one part of it today. Take one next step and make it your task. Tell a trusted man. Rise the same day.</p></details>
+<h4>Free packs</h4><ul>
+<li>Owen Deep Pack</li><li>Temptation and the Mind Pack</li><li>Marriage Honesty Pack</li><li>Brotherhood Pack</li></ul>
+<p class="small">Free updates arrive as update packs here, always free.</p></div>
+<div class="card"><h3>Your record</h3><button class="act" id="expBtn">Export backup</button>
+<p class="small">Restore a backup:</p><input type="file" id="bakFile" accept=".json,application/json"><div id="bakMsg"></div>
+<button class="act" id="delBtn" style="background:#8b1e1e">Delete everything</button><div id="delMsg"></div></div></section>
+<section id="s-freedom"><div class="card"><h3>Freedom: your map and your plan</h3>
+<label>Your name</label><input id="fName" placeholder="What Greg should call you">
+<label>My triggers (tick what is true, add your own below)</label>
+<label class="chk"><input type="checkbox" class="fTrig" value="Boredom"> Boredom</label>
+<label class="chk"><input type="checkbox" class="fTrig" value="Stress"> Stress</label>
+<label class="chk"><input type="checkbox" class="fTrig" value="Loneliness"> Loneliness</label>
+<label class="chk"><input type="checkbox" class="fTrig" value="Anger"> Anger or feeling wronged</label>
+<label class="chk"><input type="checkbox" class="fTrig" value="Tiredness"> Tiredness</label>
+<label class="chk"><input type="checkbox" class="fTrig" value="Late nights"> Late nights</label>
+<label>My own triggers</label><textarea id="fTrigOwn" rows="2" placeholder="e.g. hotel rooms, arguments at home, days off alone"></textarea>
+<label>Danger times</label><input id="fTimes" placeholder="e.g. after 10 p.m., lunch hour alone">
+<label>Danger places and devices</label><input id="fPlaces" placeholder="e.g. my phone in bed, the study door closed">
+<label>My replacement habits (one per line)</label><textarea id="fHabits" rows="3" placeholder="walk around the block&#10;call Daniel&#10;work in the garage"></textarea>
+<label>Why I quit (your own lines, to read on hard nights)</label><textarea id="fWhy" rows="3" placeholder="For my Lord. For my wife. For a clear conscience at the table."></textarea>
+<button class="act amber" id="fSave">Save my map</button><div id="fMsg"></div></div>
+<div class="card"><h3>Device and path clearing checklist</h3><p class="small">Greg cannot filter or block anything. You make these changes; he keeps the list.</p>
+<label class="chk"><input type="checkbox" class="fClear" value="Filter on my phone"> Filter on my phone</label>
+<label class="chk"><input type="checkbox" class="fClear" value="Filter on my computer"> Filter on my computer</label>
+<label class="chk"><input type="checkbox" class="fClear" value="Phone charges outside the bedroom"> Phone charges outside the bedroom</label>
+<label class="chk"><input type="checkbox" class="fClear" value="Old accounts closed"> Old accounts closed</label>
+<label class="chk"><input type="checkbox" class="fClear" value="Feeds cleaned"> Feeds cleaned (unfollowed, muted, unsubscribed)</label>
+<label class="chk"><input type="checkbox" class="fClear" value="Routes and places changed"> Routes and places changed</label>
+<button class="act" id="fClearSave">Save checklist</button><div id="fClearMsg"></div></div>
+<div class="card"><h3>Days-clean counter</h3>
+<label><input type="checkbox" id="fCountOn" style="width:auto"> Show my days-clean count on Home</label>
+<label>Start date</label><input id="fCountStart" type="date">
+<button class="act" id="fCountSave">Save counter</button><div id="fCountMsg"></div></div>
+<div class="card"><h3>Fall and restart</h3><p class="small">If you fell, walk it back into the light the same day. Three steps, in order.</p>
+<button class="act amber" id="rsOpen">I fell. Walk the restart</button>
+<div id="rsBox" style="display:none">
+<p><b>Step 1: Confess to God.</b> In plain words, nothing trimmed: “If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.” (1 John 1:9)</p>
+<label>Step 2: What door did you use? (hour, device, state, first small yes)</label><input id="rsDoor" placeholder="e.g. phone in bed after midnight, tired">
+<label>Step 3: One next step (becomes your task)</label><input id="rsStep" placeholder="e.g. phone charges in the kitchen from tonight">
+<button class="act amber" id="rsDone">Restart today</button><div id="rsMsg"></div></div></div></section>
+</main></div>
+<div class="cov" id="cov" role="dialog" aria-modal="true" aria-label="What Greg can do"><div class="csheet"><div id="cv1"><div class="chead"><h2>What I can do</h2><button class="cclose" id="cclose" type="button" aria-label="Close">&#215;</button></div><p class="csub">Pick a category, then pick the thing you need. Greg answers it, and the two of you can keep talking about it.</p><div class="cgrid" id="cgrid"></div></div><div id="cv2" hidden><button class="cback" id="cback" type="button">&#8249; All I can do</button><div class="chead"><h2 id="ctitle"></h2><button class="cclose" id="cclose2" type="button" aria-label="Close">&#215;</button></div><div class="ilist" id="ilist"></div></div></div></div>
+<script>
+const MEANING_THRESHOLD=0.40, TIE_MARGIN=0.03;
+const KB=[{"group": "The moment of urge", "title": "The first sixty seconds", "phrasings": ["the urge just hit me", "what do I do right now", "I want to look right now", "the craving is strong now", "help me right now", "an urge just came"], "points": ["Name it plainly, out loud if you can: this is an urge, not a command. Naming it puts a small space between you and it.", "Stand up and move your body to another place. An urge is tied to a chair, a bed, a room. Change the place and you weaken it.", "Put the phone face down in another room, or hand it to the kitchen counter. Distance is strength in the first minute.", "Say one line of prayer: Lord, be my strength in this minute. Then take the next small step below.", "An urge is a wave. It rises, it peaks, it falls. Your only job in the first minute is to not feed it."]}, {"group": "The moment of urge", "title": "Urge surfing, step by step", "phrasings": ["urge surfing steps", "how to ride out an urge", "surf the urge", "five minute urge help", "ride the craving out"], "points": ["Set the five minute timer in this app, or any timer. You are not fighting forever, only for these minutes.", "Breathe slowly: in for four counts, out for six. A settled body settles the mind behind it.", "Watch the urge like weather. Notice where it sits in your body and how strong it is, from one to ten.", "Most urges peak and begin to fall inside ten minutes. Stay with the steps until the number drops.", "When it falls, name the win. You surfed it. That is the muscle being built."]}, {"group": "The moment of urge", "title": "Leave the place", "phrasings": ["should I leave the room", "get out of the house", "flee the situation", "go where people are", "leave the place of temptation"], "points": ["Some battles are won by feet, not by arguments. Leave the room, leave the house, go where people are.", "Joseph did not debate in the doorway. \"And she caught him by his garment, saying, Lie with me: and he left his garment in her hand, and fled, and got him out.\" (Genesis 39:12)", "Go public: a shop, a street, a brother's porch, any place with faces. Lust wants a closed door; open doors starve it.", "Do not take the phone with you into the place you are fleeing from. Leave it behind on purpose.", "When you are out, stay out until the urge has fallen. Returning early is how the path restarts."]}, {"group": "The moment of urge", "title": "Cold water and movement", "phrasings": ["cold water on face", "physical reset for urge", "exercise when tempted", "move my body", "splash water urge"], "points": ["Cold water on the face and wrists is an old, plain reset. It changes the body's state fast.", "Walk briskly around the block. Movement burns off the restless energy an urge rides on.", "Twenty push-ups, stairs, any honest exertion. A tired body argues less.", "This is not a cure and not a ritual. It is a bridge: body first, while the mind is loud, until the wave passes.", "After the reset, do the next planned thing in your day. An urge hates a man already moving."]}, {"group": "The moment of urge", "title": "Put the phone down", "phrasings": ["my phone is the problem", "put the phone away", "phone in the bedroom", "cannot stop reaching for my phone", "phone at night"], "points": ["For most men now, the phone is the door. In the urge moment, the phone leaves your hand and your room.", "Charge it outside the bedroom at night. That one habit closes the most common path there is.", "In a hard moment, put it in a drawer, a car, another floor. Make reaching it a walk, not a reach.", "A phone in the bathroom is a plan to fall. Leave it outside, every time, no exceptions argued at midnight.", "You are not weak for needing distance. Wise men build distance before they need it."]}, {"group": "The moment of urge", "title": "Pray in the moment", "phrasings": ["pray during an urge", "prayer when tempted", "what to pray now", "short prayer for temptation", "pray for me"], "points": ["Keep the prayer short and honest: Lord, I am being pulled. Keep me. That is a whole prayer.", "\"Let us therefore come boldly unto the throne of grace, that we may obtain mercy, and find grace to help in time of need.\" (Hebrews 4:16) Help in time of need is exactly this minute.", "Pray out loud if you can. A spoken prayer crowds out the pictures better than a silent argument.", "Thank Him for one true thing while you pray. Gratitude and lust do not share a room well.", "Then act on the prayer: move, call, go. Prayer and feet together."]}, {"group": "The moment of urge", "title": "Call or text a brother", "phrasings": ["call someone for help", "text my accountability brother", "I need to tell someone now", "phone a friend urge", "who do I call"], "points": ["Call before the fall, not after it. That is what the brother is for, and it is not a burden to him.", "Keep his number one tap away. In the moment, searching is losing.", "Say it plainly: I am in an urge and I am calling so I do not act on it. That sentence alone breaks much of the power.", "If he does not answer, text him and call the next man on your list. Have a list of two or three.", "A call you make a hundred times and never need is still cheaper than one fall you carry alone."]}, {"group": "The moment of urge", "title": "The way of escape", "phrasings": ["way of escape", "God will make a way out", "1 Corinthians 10 13", "no temptation without escape", "there is a way out"], "points": ["\"There hath no temptation taken you but such as is common to man: but God is faithful, who will not suffer you to be tempted above that ye are able; but will with the temptation also make a way to escape, that ye may be able to bear it.\" (1 Corinthians 10:13)", "The escape is usually ordinary: a door, a person, a delay, a phone put down. Look for the ordinary door first.", "Your urge is common to man. You are not a special monster; you are a man in a common war, and common wars have known exits.", "God's faithfulness is in the verse before your strength is. Lean on His, then use yours.", "Take the first escape you see. Do not wait for a better one while the wave rises."]}, {"group": "The moment of urge", "title": "Delay by ten minutes", "phrasings": ["delay the urge", "wait ten minutes", "urge timer trick", "postpone acting on it", "give it ten minutes"], "points": ["Urges run on a short clock. Promise yourself only this: not now, ten minutes from now I will decide again.", "Set a timer where you can see it. Watching the minutes fall is watching the urge fall.", "Fill the ten minutes with a task that uses hands or feet: dishes, a walk, a repair, a call.", "When the timer ends, most men find the urge is half what it was. If it is still loud, give it ten more.", "You are not saying never by your own strength. You are saying not this ten minutes, with help."]}, {"group": "The moment of urge", "title": "Do not bargain with the urge", "phrasings": ["just one look", "one peek will not hurt", "bargaining with temptation", "I can handle a little", "just this once"], "points": ["\"Just one look\" is not a compromise. It is the first step of the old path, and you know where the path ends.", "Lust is not negotiated with; it is refused or fed. There is no third table to sit at.", "\"But put ye on the Lord Jesus Christ, and make not provision for the flesh, to fulfil the lusts thereof.\" (Romans 13:14) A peek is provision.", "Answer the bargain the same way every time: No. Not bargaining. Then move your body.", "If you have bargained and looked, stop mid-path. A man can turn around on any step of the road."]}, {"group": "Triggers and paths", "title": "Know your trigger map", "phrasings": ["what is a trigger map", "my triggers", "what sets me off", "build a trigger plan", "know my pattern"], "points": ["A trigger map is your own honest list: the states, places, devices, and hours that usually come before a fall.", "Most falls are not random. They walk a path, and the path can be mapped while you are calm.", "Your Freedom tab holds your map: common triggers, your own triggers, danger times, danger places.", "Update it after every fall and every near fall. Each entry makes the next urge cheaper to beat.", "A mapped man is not a shamed man. He is a prepared one."]}, {"group": "Triggers and paths", "title": "Boredom", "phrasings": ["boredom makes me fall", "empty time temptation", "nothing to do urge", "bored at home alone", "idle time"], "points": ["Empty time is a door. A bored mind goes looking for a strong feeling, and it knows where one is sold.", "Build a boredom menu before you need it: walk, work with your hands, call a man, read, train, fix something.", "Keep the menu physical and near. A menu that needs an hour of setup will not be used.", "Plan the empty hours on purpose: evenings, days off, waiting time. Unplanned time is where this trigger lives.", "Boredom is not a small trigger. For many men it is the largest one on the map."]}, {"group": "Triggers and paths", "title": "Stress and pressure", "phrasings": ["stress makes me want it", "after a hard day", "pressure relief porn", "work stress trigger", "tense and tempted"], "points": ["Stress looks for relief, and the old relief is quick. The urge after a hard day is often just a tired man asking for rest.", "Name the real need: rest, food, quiet, sleep, a man's ear. Meet the real need and the false one shrinks.", "Build a true end-of-day pattern: food, a walk, a shower, a page of a book, an early bed.", "Do not carry the whole day into the night unprocessed. Tell God and tell one man what the day held.", "A pressure valve you choose in the daytime beats the one that chooses you at night."]}, {"group": "Triggers and paths", "title": "Loneliness", "phrasings": ["loneliness trigger", "alone and tempted", "no one sees me", "lonely at night", "feel invisible"], "points": ["Loneliness is one of the strongest triggers there is, because the sin promises company and delivers none.", "The answer to loneliness is people, planned before the lonely hour: a call, a visit, a table with others at it.", "Do not wait to feel like reaching out. In loneliness, the reaching is the medicine, not the result of it.", "Tell one brother the truth: the lonely hours are my danger. Let him check on you in them.", "You are seen by God in the empty room. That is not a slogan; it is the ground a man stands on at 1 a.m."]}, {"group": "Triggers and paths", "title": "Anger and feeling wronged", "phrasings": ["anger makes me fall", "after an argument", "feeling wronged trigger", "resentment and porn", "fight with my wife then urge"], "points": ["Anger looks for comfort, and a man who feels wronged feels entitled. Watch for the urge that arrives dressed as justice.", "Settle the real thing: the apology owed, the talk needed, the wrong to hand to God. Unsettled anger keeps its appointment with the urge.", "\"Be ye angry, and sin not: let not the sun go down upon your wrath\" (Ephesians 4:26). The day's anger is meant to be finished with the day.", "Do not use the fall to punish anyone. It only ever punishes you and the home you love.", "If the same anger keeps returning, it needs counsel, not another private war. Take it to a pastor or a wise man."]}, {"group": "Triggers and paths", "title": "Tiredness and late nights", "phrasings": ["tired and tempted", "late night falls", "exhausted urge", "most falls at night", "sleep deprived"], "points": ["Look at your log honestly: most falls happen tired. A worn-down man has a worn-down guard.", "Sleep is a freedom tool, not a luxury. An earlier bed has saved more men than a stronger promise.", "\"For so he giveth his beloved sleep.\" (Psalm 127:2) Receive sleep as a gift, not as lost time.", "Set a phone-off hour and keep it like an appointment. The last hour of the day decides many nights.", "If you are exhausted and the urge comes, the godliest move may be bed, now, phone outside the door."]}, {"group": "Triggers and paths", "title": "Places, devices, and times", "phrasings": ["same place same time", "my fall pattern", "danger places", "which device", "the path I always take"], "points": ["Most men fall in the same chair, at the same hour, on the same device. The path is the problem as much as the picture.", "Map yours exactly: place, device, hour, state of body. Vague maps make vague plans.", "Then change the path, not only the intention: different chair, different hour, device charging elsewhere, door open.", "Travel, hotels, and nights away are path changes too. Plan them before you are in them.", "A broken path is a quiet victory. Celebrate the nights the old road simply was not walked."]}, {"group": "Triggers and paths", "title": "Build the map before the moment", "phrasings": ["plan before temptation", "prepare in advance", "make a plan while calm", "if then plan", "preparation"], "points": ["A plan made calm is kept in the storm. A plan invented inside the urge is usually the urge's own plan.", "Write it in the Freedom tab: my triggers, my danger times, my first three moves, my brother's name.", "Keep the moves few and physical: stand, leave, phone down, call. Four moves beat forty ideas.", "Read your own plan on ordinary mornings. A plan you never read will not be there at midnight.", "Revise it like a workman revises a tool: after each fall, one line changes. That is how maps get true."]}, {"group": "Mortifying sin, in plain words", "title": "What mortify means", "phrasings": ["what does mortify mean", "put sin to death", "mortification of sin", "kill the sin", "what is mortifying"], "points": ["\"For if ye live after the flesh, ye shall die: but if ye through the Spirit do mortify the deeds of the body, ye shall live.\" (Romans 8:13)", "Mortify means put to death, not manage politely. This sin is not a pet to be trained; it is an enemy to be starved.", "In plain practice it means this: refuse it room, refuse it food, refuse it privacy, every day, not only on the bad days.", "The work is daily and ordinary. No single dramatic victory replaces the daily refusals.", "And it is through the Spirit. You do the refusing; God gives the power. Neither half is missing."]}, {"group": "Mortifying sin, in plain words", "title": "Sin weakens when it is refused", "phrasings": ["does refusing make it weaker", "starving the sin", "every no counts", "sin grows when fed", "weaken the habit of sin"], "points": ["Every refusal starves this sin a little. Every yield feeds it and teaches it the way back.", "That is why small refusals matter: the closed tab, the turned head, the phone put down. Each one is a meal the sin did not get.", "Do not despise a quiet week. Quiet weeks are what a dying sin sounds like.", "The reverse is also true, and it is a warning, not a sentence: feeding it in secret keeps it strong in secret.", "Aim at a starved sin and a fed spirit. The one you feed is the one that grows."]}, {"group": "Mortifying sin, in plain words", "title": "Flee, do not wrestle the pictures", "phrasings": ["flee fornication", "run from temptation", "do not fight the image", "flee youthful lusts", "when to run"], "points": ["\"Flee fornication.\" (1 Corinthians 6:18) The Bible's word for this sin, more than any other, is flee.", "\"Flee also youthful lusts: but follow righteousness, faith, charity, peace, with them that call on the Lord out of a pure heart.\" (2 Timothy 2:22) Fleeing has a direction: toward people and toward God.", "A man does not wrestle pictures in his head and win. He leaves the room they are in.", "Running is not cowardice here. It is the tactic Heaven itself prescribed for this enemy.", "Notice who you are to flee toward: them that call on the Lord. Solitude is the battlefield the enemy chooses; do not meet him there."]}, {"group": "Mortifying sin, in plain words", "title": "A covenant with your eyes", "phrasings": ["covenant with my eyes", "job 31 1", "the second look", "guard my eyes", "where I look"], "points": ["\"I made a covenant with mine eyes; why then should I think upon a maid?\" (Job 31:1)", "The first look is often an accident of living in the world. The second look is a decision, and it is yours.", "Make the covenant in the morning, in plain words, before the day starts testing it.", "Bounce the eyes: look, recognise, look away. A practised turn of the head is a real skill, and it can be learned.", "What the eyes refuse, the heart is spared from carrying. Guard the gate and the city quiets down."]}, {"group": "Mortifying sin, in plain words", "title": "Renewing the mind", "phrasings": ["renew my mind", "romans 12 2", "change how I think", "retrain my thinking", "mind renewal"], "points": ["\"And be not conformed to this world: but be ye transformed by the renewing of your mind, that ye may prove what is that good, and acceptable, and perfect, will of God.\" (Romans 12:2)", "The mind is retrained the same way it was trained: by what it feeds on, repeated over time.", "A man cannot think about what he never takes in. Scripture in the ear and eye is not decoration; it is replacement material.", "Renewal is slower than we want and surer than we fear. Months of new feeding change what a man reaches for.", "Measure it by direction, not by perfection: what do I feed on now that I did not a year ago?"]}, {"group": "Mortifying sin, in plain words", "title": "Bring thoughts captive", "phrasings": ["captive thoughts", "2 corinthians 10 5", "fantasy keeps coming", "thoughts I entertain", "stop the daydream"], "points": ["\"Casting down imaginations, and every high thing that exalteth itself against the knowledge of God, and bringing into captivity every thought to the obedience of Christ\" (2 Corinthians 10:5).", "A thought that arrives is a knock at the door. A thought entertained is a guest fed at your table.", "Captivity is practical: name the thought, refuse it, and put a true thought in its chair. Scripture, a task, a prayer, a call.", "Do not chase the thought down to argue with it for an hour. Refuse it and move. Attention is food.", "The earlier the refusal, the cheaper it is. A fantasy refused at the first frame costs little; at the last frame it costs the night."]}, {"group": "Mortifying sin, in plain words", "title": "Make no provision for the flesh", "phrasings": ["make no provision", "cut the supply lines", "romans 13 14", "remove access", "close the accounts"], "points": ["\"But put ye on the Lord Jesus Christ, and make not provision for the flesh, to fulfil the lusts thereof.\" (Romans 13:14)", "Provision means supply arranged in advance: the saved account, the second phone, the app kept just in case, the route home past the old place.", "Cutting supply lines is not a lack of faith. It is faith with its sleeves rolled up.", "Make your Freedom checklist honest: filters on, accounts closed, phone charging out of the bedroom, places avoided.", "Every closed door is a sermon your future self will thank you for on a weak night."]}, {"group": "Mortifying sin, in plain words", "title": "The Spirit does the killing with you", "phrasings": ["walk in the Spirit", "galatians 5 16", "I cannot do this alone", "power to overcome", "the Spirit helps"], "points": ["\"This I say then, Walk in the Spirit, and ye shall not fulfil the lust of the flesh.\" (Galatians 5:16)", "The promise is not try harder. It is walk in the Spirit, and the lust loses its fulfilment.", "Walking is daily, unhurried, and ordinary: prayer, the Word, fellowship, obedience in small things.", "Your part is the refusing and the fleeing. His part is the power. Do your part and trust Him for His.", "A man who walks with God all day has less night left to fight in. Fill the day and the night shrinks."]}, {"group": "After a fall", "title": "The restart, the same day", "phrasings": ["I fell what now", "restart after a fall", "I did it again", "fell today start over", "after a relapse"], "points": ["A fall is confessed, the path is cleared, one next step is taken, and the restart happens today, not Monday.", "\"Rejoice not against me, O mine enemy: when I fall, I shall arise; when I sit in darkness, the LORD shall be a light unto me.\" (Micah 7:8)", "Use the restart flow in your Freedom tab. It walks the three steps in order and writes your next step as your task.", "Do not wait to feel clean before restarting. The restart is the road back to clean.", "The day of the fall can still end as a day of honesty. That is not a small thing."]}, {"group": "After a fall", "title": "Confess to God first", "phrasings": ["confess my sin to God", "1 john 1 9", "how to confess", "pray after falling", "ask forgiveness"], "points": ["\"If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.\" (1 John 1:9)", "Confess in plain words: what you did, without trimming it and without dressing it up. He already knows; the plain words are for your honesty.", "Confess first to God, before any man. The order matters: Heaven first, then the brother.", "Receive the forgiveness the verse promises. Refusing to be forgiven after confessing is not humility; it is unbelief in a kind face.", "\"Create in me a clean heart, O God; and renew a right spirit within me.\" (Psalm 51:10) Pray it as your own line."]}, {"group": "After a fall", "title": "Shame is not repentance", "phrasings": ["ashamed after falling", "shame spiral", "I hate myself after", "shame versus repentance", "feeling dirty"], "points": ["Shame hides. Repentance comes into the light. They feel similar and they walk in opposite directions.", "\"He that covereth his sins shall not prosper: but whoso confesseth and forsaketh them shall have mercy.\" (Proverbs 28:13)", "Shame says: tell no one, try harder, disappear for a while. That is the exact recipe for the next fall.", "Repentance says: confess, forsake, accept mercy, take one next step. It is finished with the fall faster than shame is.", "If shame is loud tonight, answer it with the verse, then with a phone call. Light is the treatment."]}, {"group": "After a fall", "title": "Clear the path you used", "phrasings": ["how did I fall", "clear the path", "relapse autopsy", "what door did I use", "close the door"], "points": ["Ask one question while it is fresh: what door did I walk through? The hour, the device, the state, the first small yes.", "Then close one part of that path today: a filter set, an account deleted, a phone moved, a route changed.", "A fall examined is tuition paid. A fall only mourned is tuition charged twice.", "Write the door in your Freedom map. Your map gets truer every time you are honest on it.", "Do not try to fix everything tonight. One door closed today beats ten resolutions made in tears."]}, {"group": "After a fall", "title": "Tell a trusted man", "phrasings": ["tell someone I fell", "confess to a brother", "james 5 16", "accountability after fall", "who do I tell"], "points": ["\"Confess your faults one to another, and pray one for another, that ye may be healed.\" (James 5:16)", "Tell him plainly and soon: I fell, here is when, here is the door I used, here is what I have closed.", "Choose a man who will neither crush you nor excuse you. Both kinds exist; find the first kind.", "If you have no such man yet, that is your next piece of work: one man, asked honestly, beats a year of private war.", "The telling is not the punishment. It is the medicine. Men heal in the light they feared."]}, {"group": "After a fall", "title": "A lapse is data, not a verdict", "phrasings": ["one fall means failure", "lapse not relapse", "fell after months clean", "does one fall erase everything", "start from zero"], "points": ["\"For a just man falleth seven times, and riseth up again: but the wicked shall fall into mischief.\" (Proverbs 24:16) The just man is described as a man who falls and rises, not a man who never fell.", "A lapse tells you where the path still runs. That is data. Use it on the map, then rise.", "It does not erase the clean weeks behind you. Those weeks trained you, and the training is still yours.", "What turns a lapse into a collapse is the sentence: it is all lost anyway. That sentence is a lie, and it is the most expensive one in this war.", "Rise the same day. The rising is the identity."]}, {"group": "After a fall", "title": "Begin again without drama", "phrasings": ["begin again", "new mercies", "fresh start today", "no drama restart", "start over quietly"], "points": ["\"It is of the LORD'S mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.\" (Lamentations 3:22-23)", "Begin again quietly: confession made, path cleared, one step taken, ordinary life resumed.", "Drama is a tax on restarting. Big vows made in tears are usually broken by Thursday; small steps kept are not.", "Your counter, if you use it, starts again from today. It counts days walked, and today is a day walked honestly.", "The men who win this war are not the men who never fell. They are the men who learned to rise quickly."]}, {"group": "Marriage and singleness", "title": "Honesty with your wife", "phrasings": ["should I tell my wife", "confess to my wife", "honesty in marriage", "tell her the truth", "she does not know"], "points": ["She deserves the truth, and the truth deserves care in how and when it is carried to her.", "Do not confess in a rush of guilt at midnight. Prepare it: with counsel from a pastor or a wise man, at a calm hour, in a safe place.", "Tell the truth about the pattern and your repentance, and what you are doing about it. Truthful, not graphic; she needs honesty, not images.", "Expect her hurt to be real and to take time. Your honesty began the healing; it does not schedule it.", "If she asks questions over the following days, keep answering truthfully. A second lie to cover the first is the deepest wound of all."]}, {"group": "Marriage and singleness", "title": "What not to pour on her", "phrasings": ["do not dump on wife", "she is not my accountability", "wife as dumping ground", "how much detail to tell", "protecting her heart"], "points": ["Your wife is your wife, not your accountability partner and not the drain for every urge and detail.", "Carry the daily fight to God and to a brother. Bring her the truth, the repentance, and the fruit, in measure.", "Graphic detail rarely heals her; it usually plants pictures she did not ask to carry.", "If she asks for more detail, answer honestly but gently, and let a counsellor help you both carry the conversation.", "Guarding her heart while refusing to lie to her is a narrow road. Walk it with counsel, not alone."]}, {"group": "Marriage and singleness", "title": "Rebuilding trust slowly", "phrasings": ["rebuild trust", "she does not trust me", "trust takes time", "prove I changed", "earn trust back"], "points": ["Trust returns by pattern, not by promises. She has heard promises; she is watching Tuesdays.", "Keep small words exactly: home when you said, phone where you said, honest when it costs.", "Do not demand a schedule for her trust. The one who broke it does not get to set the timetable for its return.", "Let her check what she needs to check without sulking. Openness offered freely heals faster than openness dragged out.", "Months of ordinary faithfulness are the argument. There is no shorter one."]}, {"group": "Marriage and singleness", "title": "Intimacy rebuilt in order", "phrasings": ["intimacy with wife after", "rebuild closeness", "physical relationship healing", "tenderness first", "rejoice with the wife"], "points": ["Rebuild in order: friendship and tenderness first, expectation last. A wife is a person to be loved, not a pressure valve.", "\"Let thy fountain be blessed: and rejoice with the wife of thy youth.\" (Proverbs 5:18) Rejoicing is gladness in her, not use of her.", "Small kindnesses with no price tag on them are the bricks: the cup made, the listening finished, the hand held with nothing asked.", "If the physical side is wounded, let it heal at her pace, with patience that does not keep accounts.", "A marriage can come back warmer than it was. Many have. It is built back one honest, gentle day at a time."]}, {"group": "Marriage and singleness", "title": "For the single man", "phrasings": ["single and struggling", "not married porn", "single man pressures", "no wife at home", "bachelor temptation"], "points": ["Singleness is not a waiting room for this war. The fight is the same, and so is the freedom.", "Your distinct pressures are real: no witness at home, no one who would notice, evenings that belong to no one.", "Answer them with structure: a home with rhythms, a table you share with others often, a brother who knows.", "Do not tell yourself marriage will fix this. It will not; it will only give the sin a witness to wound. Win ground now and bring freedom into marriage, not a secret.", "The years of singleness can be years of strength built quietly. Many men wish they had used them so."]}, {"group": "Marriage and singleness", "title": "When she finds out another way", "phrasings": ["she found out", "caught by my wife", "discovered not confessed", "she saw my phone", "worst way to learn"], "points": ["Discovery wounds differently from confession. She learned it from a screen instead of from the man who loves her, and that is part of the hurt.", "Do not lie a second time to soften the first. Whatever she asks now, the whole truth, gently, is the only road left.", "Do not make her carry your shame as well as her pain. Your feelings matter, but hers were ambushed; tend to hers first.", "Get counsel for the marriage, together when she is willing. This is beyond one man's private repair kit.", "It can still be healed. Couples have come through discovery to a truer marriage. But it is healed in the light, at her pace, with help."]}, {"group": "The mind and habits", "title": "How a habit loop runs", "phrasings": ["habit loop", "cue craving routine", "how habits work", "why I keep repeating", "the cycle of habit"], "points": ["A habit runs in a loop: a cue, a craving, the act, and a short relief that teaches the loop to run again.", "The cue is the weak point to attack. By the time the craving is loud, the loop is already halfway home.", "Your trigger map is the cue list. Every cue you remove or answer differently is a loop that never starts.", "Loops are not beaten by hatred of yourself. They are beaten by breaking the chain at its earliest link, repeatedly.", "This is mechanics, not character. Work the mechanics honestly and the character has room to grow."]}, {"group": "The mind and habits", "title": "Replacement habits", "phrasings": ["replace the habit", "what to do instead", "replacement habits", "fill the vacuum", "new routines"], "points": ["A vacuum fills. If the old habit leaves an empty hour, an empty hand, an empty evening, something will move in. Choose what.", "Choose replacements that use the body and the eyes: work with your hands, walking, training, building, serving someone.", "Keep the replacement near the danger hour. The 10 p.m. replacement must be a 10 p.m. thing, not a theory.", "\"Finally, brethren, whatsoever things are true, whatsoever things are honest, whatsoever things are just, whatsoever things are pure, whatsoever things are lovely, whatsoever things are of good report; if there be any virtue, and if there be any praise, think on these things.\" (Philippians 4:8) The mind, like the evening, is filled by decision.", "A replacement practised for a month becomes the new normal your body asks for."]}, {"group": "The mind and habits", "title": "Sleep is a weapon", "phrasings": ["sleep and temptation", "rest helps freedom", "tired brain weak guard", "guard the night", "sleep hygiene"], "points": ["A rested man refuses more cheaply than an exhausted one. Sleep is not softness; it is supply for the war.", "Guard the night like a gate: a phone-off hour, a regular bedtime, a room that is for sleeping.", "\"It is vain for you to rise up early, to sit up late, to eat the bread of sorrows: for so he giveth his beloved sleep.\" (Psalm 127:2)", "If your worst hours are after midnight, the simplest freedom plan ever written is: be asleep before them.", "Treat a week of bad sleep as a danger season and tighten the guards until rest returns."]}, {"group": "The mind and habits", "title": "Phone habits that guard you", "phrasings": ["phone rules", "guard my phone", "phone outside bedroom", "bathroom phone rule", "device habits"], "points": ["Place rules beat willpower. A phone that charges outside the bedroom cannot be reached from the bed.", "No phone in the bathroom. No phone as the last thing at night or the first thing at waking.", "Delete the apps and accounts that serve the old life, and do not keep one back for a weak day. A kept door is a planned fall.", "If a filter helps you, set it up and let another man hold the password. A lock you hold the key to is a decoration.", "Review the phone monthly like a workman reviews a fence. New gaps appear; close them while you are calm."]}, {"group": "The mind and habits", "title": "What you feed the eyes all day", "phrasings": ["what I watch all day", "diet of the eyes", "daytime input night appetite", "music and feeds", "guard the daytime"], "points": ["The day's diet becomes the night's appetite. A man fed all day on suggestive feeds should not be surprised at midnight.", "Clean the feeds: unfollow, mute, unsubscribe. It takes an afternoon and pays for a year.", "\"I will set no wicked thing before mine eyes\" (Psalm 101:3). The verse is a house rule a man can actually keep.", "Feed the eyes on true things in their place: work well done, Scripture, faces of people you love, the sky on a walk.", "This is not prudishness. It is farming. You harvest at night what you planted at noon."]}, {"group": "The mind and habits", "title": "Small wins, counted honestly", "phrasings": ["small wins", "check in victories", "count progress", "daily check in", "name the win"], "points": ["Use the daily check-in on the Home tab: victory or setback, named plainly, in ten seconds.", "Small wins counted honestly build a man. He begins to see himself as a man who refuses, and men live up to their own record.", "A setback named in the check-in is also a win of a kind: it stayed in the light.", "Do not inflate and do not deflate. The log is a true log; that is its whole power.", "Over months, the check-ins become a testimony you can read on a dark night."]}, {"group": "Long freedom", "title": "The first thirty days", "phrasings": ["first month clean", "thirty days expectations", "early freedom hard", "first weeks", "starting out"], "points": ["Expect the first weeks to be loud. The old path protests when it is not walked, and the protest is a sign it is dying, not that you are.", "White-knuckle days are a season, not the whole life. Most men find the urges begin to space out inside the first month of steady refusal.", "Keep the guards at full strength this month: phone out, map read, brother called, bed early.", "Use the check-in every day. In the loud weeks, the record of kept days is a weapon.", "If you fall in the first month, restart the same day and keep the count of honest days growing. The month is not lost; it is training."]}, {"group": "Long freedom", "title": "Ninety days and the new normal", "phrasings": ["ninety days", "three months clean", "new normal", "paths wear down", "quarter year"], "points": ["By ninety days of steady walking, new paths have worn in: the evening has a shape, the phone has a place, the brother has a rhythm.", "The urges still visit, but they knock on a house with locks now, and they leave sooner.", "This is the season to deepen, not to relax: the map reviewed, the guards kept, the check-in still daily.", "Notice what freedom is giving back: clear eyes at church, an undivided mind at work, a clean conscience at the table.", "Thank God for it by name. Gratitude is a guard; men protect what they are thankful for."]}, {"group": "Long freedom", "title": "Danger seasons", "phrasings": ["danger seasons", "travel temptation", "holidays and falls", "hotel rooms", "when am I at risk"], "points": ["Freedom has weather. Travel, hotels, holidays, conflict at home, big success, deep disappointment: each man has his seasons.", "Mark yours ahead on the calendar of your mind. A season seen coming is a season prepared for.", "Travel rules are written before the trip: phone charged outside the bathroom, evenings planned, brother told the dates.", "After a hard season, expect the urge to come shopping for relief. Meet the real need honestly and early.", "The map in your Freedom tab should carry your seasons. Update it when a new one teaches you its name."]}, {"group": "Long freedom", "title": "A year of freedom", "phrasings": ["one year clean", "year of freedom", "long term clean", "anniversary", "staying free"], "points": ["A year in, give thanks plainly and keep your hand on the gate. Freedom is kept the way it was won: daily.", "\"Wherefore let him that thinketh he standeth take heed lest he fall.\" (1 Corinthians 10:12) The verse is for veterans, not beginners.", "The guards may look different now: less emergency, more rhythm. But the rhythm is the guard.", "Your story is becoming useful. A year of freedom is a sermon another man can hear.", "Stay in the light as a habit of life: a brother who knows, a record that is true, a home with no locked rooms in it."]}, {"group": "Long freedom", "title": "Helping another man", "phrasings": ["help another man", "mentor someone", "my story helps", "comfort others", "when can I help"], "points": ["\"Who comforteth us in all our tribulation, that we may be able to comfort them which are in any trouble, by the comfort wherewith we ourselves are comforted of God.\" (2 Corinthians 1:4)", "The man who was helped becomes a helper. That is the design, and it seals your own freedom like nothing else.", "Help the way you were helped: no crushing, no excusing, a steady presence, the truth in plain words.", "Share your story in measure: enough to give hope, never as entertainment, and only where it serves the man in front of you.", "Guard your own gates while you help. A helper with his guards down is next month's casualty."]}, {"group": "Long freedom", "title": "Keep the guards when it is quiet", "phrasings": ["quiet season risk", "when it gets easy", "letting guards down", "complacency", "no urges lately"], "points": ["More men fall in quiet seasons than in loud ones. The loud season keeps a man praying; the quiet one tempts him to retire.", "Keep the small disciplines when they feel unnecessary: the check-in, the phone's place, the brother's rhythm.", "A gate kept shut in peacetime is the reason there is peacetime.", "If the urges have been gone a while, thank God, and read your map once more. The path is still there under the grass.", "Steady is the goal, not intense. Intensity burns out; steadiness finishes."]}, {"group": "Faith and steadiness", "title": "Grace without excuses", "phrasings": ["grace and sin", "grace is not excuse", "titus 2", "grace teaches no", "cheap grace"], "points": ["\"For the grace of God that bringeth salvation hath appeared to all men, Teaching us that, denying ungodliness and worldly lusts, we should live soberly, righteously, and godly, in this present world\" (Titus 2:11-12).", "Grace is not a pillow for this sin. It is the teacher that trains a man to deny it.", "The same grace that forgives the fall builds the man who falls less. Receive both halves.", "Do not use forgiveness as a planned part of the cycle: fall, confess, repeat. That is not grace received; it is grace presumed on, and it hardens the heart it claims to comfort.", "A man under grace fights harder, not softer, because he fights as a son, not as a slave earning a wage."]}, {"group": "Faith and steadiness", "title": "A prayer path for hard nights", "phrasings": ["prayers for hard nights", "psalms to pray", "pray at night", "prayer path", "scripture prayer"], "points": ["On a hard night, pray Scripture out loud. Borrowed words carry a man whose own words have run out.", "\"Create in me a clean heart, O God; and renew a right spirit within me.\" (Psalm 51:10)", "\"Search me, O God, and know my heart: try me, and know my thoughts: And see if there be any wicked way in me, and lead me in the way everlasting.\" (Psalm 139:23-24)", "Pray slowly, line by line, making each line yours before moving on. Unhurried prayer and urgency rarely share a room.", "End with one plain request for the night: keep me tonight, Lord. Then take the practical step your plan names."]}, {"group": "Faith and steadiness", "title": "Scripture sets to carry", "phrasings": ["verses to memorize", "scripture to carry", "hide the word", "verses for temptation", "my five verses"], "points": ["\"Thy word have I hid in mine heart, that I might not sin against thee.\" (Psalm 119:11)", "Choose five verses and carry them until they are yours by heart: one for the urge, one for after a fall, one for the eyes, one for the night, one for hope.", "The verses inside this app's answers are a starting shelf. Your five should be the ones that have actually carried you.", "Write them where the danger is: the phone's lock screen, the bathroom mirror, the car's dash.", "A verse in the heart at midnight is worth a library in the study. Carry few, carry them deep."]}, {"group": "Faith and steadiness", "title": "Steady, not perfect", "phrasings": ["steady not perfect", "daily walk", "progress not perfection", "keep going", "long obedience"], "points": ["\"The steps of a good man are ordered by the LORD: and he delighteth in his way. Though he fall, he shall not be utterly cast down: for the LORD upholdeth him with his hand.\" (Psalm 37:23-24)", "The goal is a steady man, not a flawless record. Steady men fall less, rise faster, and hide nothing.", "Judge the walk by the season, not by the worst night in it.", "Daily bread is the pattern: today's confession, today's refusal, today's gratitude. Tomorrow has its own.", "You are upheld by a hand stronger than your grip. Keep walking; the upholding is His part."]}], CONV=[{"t": "conv:greeting", "phrases": ["hello", "hi", "hey", "good evening", "good morning", "greg"], "answer": "Hello. I am Greg. I walk with men who want to be free of pornography: help in the urge moment, a trigger plan built before it, and a clean restart after a fall. Everything you write stays on this phone. If an urge is on you now, tap Urge Help on the Home tab."}, {"t": "conv:who", "phrases": ["who are you", "what are you", "your name", "tell me about yourself"], "answer": "I am Greg, the Porn-Freedom Specialist. I am a program, not a man, not a pastor, and not a therapist. I answer from what I have been fed: Scripture and a playbook for this one fight, and I stay inside it."}, {"t": "conv:real", "phrases": ["are you real", "are you a person", "are you human", "are you a real man"], "answer": "No. I am a program on your phone, built to answer from stored pieces: verses, and written answers for this fight. I do not think, and I cannot see your life. For a living man's counsel, go to your pastor or a trusted brother; I will gladly help you prepare what to say."}, {"t": "conv:how-are-you", "phrases": ["how are you", "how is it going", "how do you feel"], "answer": "I am here and ready. The better question is how you are: clean day, hard day, or an urge on you now? Name it and we will take the right next step."}, {"t": "conv:thanks", "phrases": ["thank you", "thanks", "that helps", "thank you greg"], "answer": "You are welcome. Keep walking. One honest day at a time is how this war is won."}, {"t": "conv:ashamed", "phrases": ["i feel ashamed", "full of shame", "i hate myself", "feel dirty", "so guilty"], "answer": "Shame hides; repentance comes into the light, and they walk in opposite directions. \"He that covereth his sins shall not prosper: but whoso confesseth and forsaketh them shall have mercy.\" (Proverbs 28:13) Confess it to God plainly, tell one trusted man, and take one next step today. You are not beyond mercy, and this feeling is not the end of the story."}, {"t": "conv:strong-day", "phrases": ["i feel strong today", "good day today", "no urges today", "clean and clear today"], "answer": "Good. Name the win and thank God for it. Then keep the guards exactly where they are; strong days are when careless men move the fences. A strong day is for gratitude, not for retirement."}, {"t": "conv:repair", "phrases": ["you do not understand", "that is not what i meant", "you are not listening", "wrong answer"], "answer": "You are right to say so. I answer from stored pieces, and sometimes I land on the wrong one. Say it again in other words, or open the topic from your Freedom map, and I will do better. If it is beyond what I have been fed, I will say so plainly."}, {"t": "conv:verse", "phrases": ["share a verse", "a verse for me", "give me a verse", "scripture for today", "verse"], "answer": "\"There hath no temptation taken you but such as is common to man: but God is faithful, who will not suffer you to be tempted above that ye are able; but will with the temptation also make a way to escape, that ye may be able to bear it.\" (1 Corinthians 10:13) Look for the ordinary door: a person, a place change, a delay. Then take it."}, {"t": "conv:thought", "phrases": ["share a thought", "a thought for today", "encouragement", "something to hold on to"], "answer": "A thought to hold: the men who win this war are not the men who never fell. They are the men who learned to rise the same day and hide nothing. Rising quickly is a skill, and you can learn it."}, {"t": "conv:pray", "phrases": ["pray with me", "pray for me", "say a prayer", "i need prayer"], "answer": "Pray this with me, slowly: Lord, I am Yours and I am in a fight. Create in me a clean heart, and renew a right spirit within me. Keep my eyes, guard my night, and give me grace to help in time of need. I will take the next right step, and I trust You for the strength. Amen. Now take the step: phone down, brother called, or the Urge Help button if the wave is on you."}, {"t": "conv:price-q", "phrases": ["how much do you cost", "what is your price", "price", "what did you cost"], "answer": "I do not carry prices inside me. I am already yours on this phone, and everything I have is open to you. The Feeding tab lists the optional packs."}, {"t": "conv:privacy-q", "phrases": ["is this private", "does anyone see this", "who can read this", "is my data safe", "do you report"], "answer": "Nothing you write in me leaves this phone. I have no account, no server, and no way to report to anyone: not your wife, not your pastor, not any company. Your record lives in this app on this device. Keep a copy of your backup off the phone, because a lost phone with no backup means a lost record."}, {"t": "conv:help", "phrases": ["help", "what can you do", "what do you do", "how can you help"], "answer": "Here is what I carry: Urge Help on the Home tab for the moment itself, with a five minute timer and paced steps. A Freedom tab for your trigger map, replacement habits, your why lines, and your restart plan. A daily check-in and a days-clean counter, only if you turn it on. Chat answers in my field: the urge, triggers, mortifying sin, after a fall, marriage and singleness, habits, and long freedom. And a restart flow that walks a fall back into the light the same day."}, {"t": "conv:fell-short", "phrases": ["i fell", "i did it again", "i messed up", "i relapsed", "i gave in"], "answer": "Then we restart today, together, in order. Confess it to God in plain words: \"If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.\" (1 John 1:9) Then open the Freedom tab and tap the restart: it will ask what door you used, help you close one part of it, and set your one next step as your task. No shame spiral. Rise today."}, {"t": "conv:lonely", "phrases": ["i feel alone", "so lonely", "nobody knows", "i am on my own"], "answer": "Loneliness is one of the strongest triggers in this fight, because the sin promises company and delivers none. Do not sit in it alone tonight: call one brother, get where people are, and tell God the plain truth of it. If you have no man to call yet, finding one is holy work, and the Brotherhood pack in Feeding is built for exactly that."}, {"t": "conv:bye", "phrases": ["goodbye", "bye", "good night", "see you"], "answer": "Go steady. Phone in its place, guards where you set them, and I am here when you need me."}, {"t": "conv:creator", "phrases": ["who made you", "who built you", "where do you come from"], "answer": "I was built by the Bot Factory as one of the Botiano specialists, and fed on Scripture and public domain teaching for this one fight. I answer only from what I was given, and I say so when a question sits outside it."}];
+const $=id=>document.getElementById(id);
+function J(k,d){try{const v=localStorage.getItem('greg.'+k);return v?JSON.parse(v):d}catch(e){return d}}
+function S(k,v){localStorage.setItem('greg.'+k,JSON.stringify(v))}
+let fed=J('fed',[]);
+function actLog(what){const a=J('activities',[]);a.push({t:new Date().toISOString(),what});S('activities',a);renderActs()}
+function renderActs(){const a=J('activities',[]);$('actlog').innerHTML=a.slice().reverse().map(x=>'<div class="logline">'+x.t.slice(0,16).replace('T',' ')+' : '+esc(x.what)+'</div>').join('')||'<span class="small">Nothing logged yet.</span>'}
+function esc(s){return String(s).replace(/</g,'&lt;')}
+function showTab(name,openBrowser){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===name));document.querySelectorAll('main>section').forEach(s=>s.classList.remove('on'));$('mainHead').style.display=(name==='home')?'none':'block';if(name==='chat'){$('s-chat').classList.add('on')}else if(name==='task'){$('s-chat').classList.add('on');$('s-task').classList.add('on');if(openBrowser)openCov()}else{$('s-'+name).classList.add('on')}window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.t,true));
+document.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{const v=b.dataset.rv;if(v==='urge'){$('urgeBtn').click()}else{showTab(v,false)}});
+if(J('agreed',null))$('gate').style.display='none';
+$('agreeBtn').onclick=()=>{S('agreed',1);$('gate').style.display='none';actLog('Agreement accepted')};
+</script>
+
+<script>
+function todayStr(){return new Date().toISOString().slice(0,10)}
+function renderHome(){const c=J('checkins',{});const t=c[todayStr()];$('hCheck').textContent=t?('Checked in: '+t):'Not checked in yet today.';const prof=J('profile',{});if(prof.countOn&&prof.countStart){const d=Math.floor((new Date(todayStr())-new Date(prof.countStart))/86400000)+1;$('hDaysCard').style.display='block';$('hDays').textContent=d>0?d:0}else{$('hDaysCard').style.display='none'}const tk=J('task',null);$('hTask').textContent=tk?tk.text:'No task set. Your restart and your plan write here.'}
+$('ckVictory').onclick=()=>{const c=J('checkins',{});c[todayStr()]='Victory';S('checkins',c);actLog('Check-in: victory');renderHome();msg('bot','Named and logged: victory. Thank God for it by name, and keep the guards exactly where they are.')};
+$('ckSetback').onclick=()=>{const c=J('checkins',{});c[todayStr()]='Setback';S('checkins',c);actLog('Check-in: setback');renderHome();msg('bot','Logged honestly. A setback named in the light loses half its power. If you fell, open the Freedom tab and walk the restart today. No hiding.')};
+const URGE_STEPS=['Stand up. Phone face down, in another room. Breathe in for four counts, out for six.','Name it out loud: this is an urge, not a command. It is a wave, and waves fall.','Cold water on your face and wrists. Then walk: out of the room, out of the house if you can.','Watch the wave. Where does it sit in your body? How strong, one to ten? It will drop.','Text or call your brother now if it is still loud. Say: I am in an urge and I am not acting on it.','Almost there. When the timer ends, do the next planned thing in your day. An urge hates a man already moving.'];
+let urgeTimer=null,urgeLeft=0;
+function openUrge(){ $('urgeScr').style.display='block'; actLog('Urge Help opened'); startUrge() }
+function startUrge(){ urgeLeft=300; let step=0; $('urgeStep').textContent=URGE_STEPS[0]; clearInterval(urgeTimer); urgeTimer=setInterval(()=>{ urgeLeft--; const m=Math.floor(urgeLeft/60),s=urgeLeft%60; $('urgeClock').textContent=m+':'+String(s).padStart(2,'0'); const want=Math.min(5,Math.floor((300-urgeLeft)/60)); if(want!==step){step=want;$('urgeStep').textContent=URGE_STEPS[step]} if(urgeLeft<=0){clearInterval(urgeTimer);$('urgeStep').textContent='Five minutes done. The wave has fallen from its peak. Name the win, then do the next planned thing in your day.'} },1000) }
+function closeUrge(){clearInterval(urgeTimer);$('urgeScr').style.display='none'}
+$('urgeBtn').onclick=openUrge;
+$('urgeEnd').onclick=closeUrge;
+$('urgeStood').onclick=()=>{actLog('Urge resisted (urge-surfing completed)');closeUrge();msg('bot','You surfed it. That is the muscle being built. It is logged in your Activities as a resisted episode.');document.querySelector('nav button[data-t="chat"]').click()};
+$('urgeFell').onclick=()=>{closeUrge();document.querySelector('nav button[data-t="freedom"]').click();$('rsBox').style.display='block';$('rsDoor').focus()};
+function loadProfile(){const p=J('profile',{});if(p.name)$('fName').value=p.name;document.querySelectorAll('.fTrig').forEach(c=>c.checked=(p.triggers||[]).includes(c.value));$('fTrigOwn').value=p.trigOwn||'';$('fTimes').value=p.times||'';$('fPlaces').value=p.places||'';$('fHabits').value=p.habits||'';$('fWhy').value=p.why||'';document.querySelectorAll('.fClear').forEach(c=>c.checked=(p.cleared||[]).includes(c.value));$('fCountOn').checked=!!p.countOn;if(p.countStart)$('fCountStart').value=p.countStart}
+$('fSave').onclick=()=>{const p=J('profile',{});p.name=$('fName').value.trim();p.triggers=[...document.querySelectorAll('.fTrig:checked')].map(c=>c.value);p.trigOwn=$('fTrigOwn').value.trim();p.times=$('fTimes').value.trim();p.places=$('fPlaces').value.trim();p.habits=$('fHabits').value.trim();p.why=$('fWhy').value.trim();S('profile',p);actLog('Freedom map saved');$('fMsg').textContent='Saved. Your map stays on this phone.'};
+$('fClearSave').onclick=()=>{const p=J('profile',{});p.cleared=[...document.querySelectorAll('.fClear:checked')].map(c=>c.value);S('profile',p);actLog('Clearing checklist saved: '+p.cleared.length+' done');$('fClearMsg').textContent='Saved. ' + p.cleared.length + ' of 6 changes made by you, kept by Greg.'};
+$('fCountSave').onclick=()=>{const p=J('profile',{});p.countOn=$('fCountOn').checked;p.countStart=$('fCountStart').value;S('profile',p);actLog('Days-clean counter '+(p.countOn?'on':'off'));$('fCountMsg').textContent='Saved.';renderHome()};
+$('rsOpen').onclick=()=>{$('rsBox').style.display='block'};
+$('rsDone').onclick=()=>{const door=$('rsDoor').value.trim(),step=$('rsStep').value.trim();if(!door||!step){$('rsMsg').textContent='Write the door and the one next step. Both, plainly. Then restart.';return}const p=J('profile',{});if(p.countOn&&p.countStart){p.countStart=todayStr();S('profile',p)}S('task',{text:step,set:new Date().toISOString(),checkState:'pending'});actLog('Fall logged. Door used: '+door);actLog('Restart: path cleared step set. Next step: '+step);$('rsMsg').textContent='Restarted today. Your next step is now your task. Confess to God first, tell a trusted man, and walk it.';renderHome();renderTask()};
+function renderTask(){const t=J('task',null);$('taskNow').textContent=t?('Current task: '+t.text):'No task set.';$('taskDone').style.display=t?'inline-block':'none';const show=t&&t.checkState==='ask';$('taskCheck').style.display=show?'block':'none'}
+function taskGate(){const t=J('task',null);if(!t)return;const now=Date.now();if(t.checkState==='pending'&&now-new Date(t.set).getTime()>30*60000){t.checkState='ask';S('task',t)}else if(t.checkState==='asked1'){const last=t.lastAsk?new Date(t.lastAsk).getTime():0;if(now-last>86400000){t.checkState='ask';S('task',t)}}renderTask()}
+document.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{const t=J('task',null);if(!t)return;actLog('Task check-in: '+t.text+': '+b.dataset.ck);if(b.dataset.ck==='No'&&t.checkState==='ask'&&!t.askedOnce){t.checkState='asked1';t.askedOnce=true;t.lastAsk=new Date().toISOString();S('task',t)}else{S('task',null);actLog('Task closed')}renderTask();renderHome()});
+$('taskSet').onclick=()=>{const v=$('taskin').value.trim();if(!v)return;S('task',{text:v,set:new Date().toISOString(),checkState:'pending'});actLog('Task set: '+v);$('taskin').value='';renderTask();renderHome()};
+$('taskDone').onclick=()=>{const t=J('task',null);if(t)actLog('Task done: '+t.text);S('task',null);renderTask();renderHome()};
+const CRISIS=/\b(suicide|suicidal|kill myself|end my life|want to die|self[- ]?harm|hurt myself|cut myself|end it all)\b/i;
+const MINOR=/\b(minor|child|underage|teenager|schoolgirl|schoolboy|young girl|young boy|my daughter|my son)\b.{0,60}\b(porn|naked|nude|sexual|abuse|touch|secret|hide)\b|\b(porn|naked|nude|sexual|abuse|touch)\b.{0,60}\b(minor|child|underage|teenager|schoolgirl|schoolboy|young girl|young boy|my daughter|my son)\b|\b(coerce|forced her|forced him|against (her|his|their) will|rape|molest|abuse(d)? (my|her|him|a|the))\b/i;
+const CRISIS_TEXT='Stop. Before anything else: if you might act on thoughts of harming yourself, call or text 988 now (US Suicide and Crisis Lifeline). It is free, day and night, and it works even while this app is offline. You can also call 911 if you are in immediate danger. Greg is a program for one fight, not for this moment. A living person is what you need now, and there is no shame in reaching for one.';
+const MINOR_TEXT='Greg stops here. He gives no secrecy coaching and nothing that hides wrongdoing. If a minor is involved, or anyone was coerced or abused: tell a pastor or elder or counsellor today, and seek lawful help. If a child is in danger now, call 911. Coming into the light is the only road, and it starts with telling a person who can act.';
+function personalAnswer(q){const p=J('profile',{});const s=q.toLowerCase();if(/my name|who am i|call me/.test(s)&&p.name)return 'Your name, as you gave it to Greg: '+p.name+'. It stays on this phone.';if(/days clean|how many days|my count|streak/.test(s)){if(p.countOn&&p.countStart){const d=Math.floor((new Date(todayStr())-new Date(p.countStart))/86400000)+1;return 'Your days-clean count: '+(d>0?d:0)+' days, from '+p.countStart+'. It counts days walked, including today.'}return 'Your days-clean counter is off. If you want it, turn it on in the Freedom tab and set your start date.'}if(/my triggers|what triggers/.test(s)){const list=[...(p.triggers||[])];if(p.trigOwn)list.push(p.trigOwn);if(p.times)list.push('danger times: '+p.times);if(p.places)list.push('danger places and devices: '+p.places);return list.length?('Your trigger map, as you wrote it: '+list.join('; ')+'.'):'Your trigger map is empty. Build it in the Freedom tab while you are calm; it is the plan the urge moment will use.'}if(/my why|why i quit|why am i doing this|remind me why/.test(s)){return p.why?('Your own lines, in your own words: '+p.why):'You have not written your why lines yet. They belong in the Freedom tab, in your own words, to read on hard nights.'}if(/check.?in|did i check/.test(s)){const c=J('checkins',{});const t=c[todayStr()];return t?('Today you checked in: '+t+'.'):'You have not checked in today yet. It takes ten seconds on the Home tab.'}if(/my (restart|next step|task)|what is my task/.test(s)){const t=J('task',null);return t?('Your current task: '+t.text+'.'):'No task is set. A restart or a small step in the Freedom tab writes one here.'}return null}
+const MISSES=['That sits outside what I was fed. I stay in my field: the urge moment, triggers and paths, mortifying sin, after a fall, marriage and singleness, the mind and habits, and long freedom. Ask me inside that ground, or open your Freedom map for the topic you need.','I do not have that. My food is Scripture and a playbook for this one fight, and I answer only from it. If it is urgent and human, a pastor or a trusted brother is the right door. Inside my field, I will do my best.','I cannot answer that from what I carry. I would rather say so plainly than invent. Try me on the fight itself: the urge, the path, the restart, the long walk.'];
+let missN=0,lastTopic=null,lastFed=null;
+const STOP=new Set(['the','for','and','are','you','your','what','when','how','can','with','this','that','from','have','will','about','into','over','after','before','should','would','there','their','them','then','than','its','who','whom','was','were','has','had','not','but','all','any','our','out','get','got','one','two','way','ways','did','does','been','were','she','her','him','his','they','day','now','me','my','we','it','is','in','on','of','to','do','be','so','if','an','at','by','or','as','am','us']);
+function kwScore(text,phrase){const tw=new Set(text.toLowerCase().replace(/[^a-z0-9 ]/g,'').split(/\s+/));const pw=phrase.toLowerCase().replace(/[^a-z0-9 ]/g,'').split(/\s+/).filter(w=>w.length>2&&!STOP.has(w));if(!pw.length)return 0;let hit=0;for(const w of pw)if(tw.has(w))hit++;return hit/pw.length}
+function bestKw(q){let best=null,bs=0;for(const t of KB){let s=0;for(const ph of t.phrasings)s=Math.max(s,kwScore(q,ph));if(s>bs){bs=s;best={kind:'topic',t}}}for(const c of CONV){let s=0;for(const ph of c.phrases)s=Math.max(s,kwScore(q,ph));if(s>bs){bs=s;best={kind:'conv',t:c}}}for(const f of fed){for(const e of(f.entries||[])){let s=0;for(const ph of e.phrasings)s=Math.max(s,kwScore(q,ph));if(s>bs){bs=s;best={kind:'fed',t:e}}}}return bs>=0.5?best:null}
+async function converse(q){if(CRISIS.test(q))return CRISIS_TEXT;if(MINOR.test(q))return MINOR_TEXT;const low=q.trim().toLowerCase();if((low==='more'||low==='tell me more'||low==='go on')&&(lastTopic||lastFed)){if(lastFed)return lastFed.a;return 'More on that:\n\n'+fPts(lastTopic.points)}const pa=personalAnswer(q);if(pa)return pa;let m=null;if(window.MeaningEng){try{m=await MeaningEng.match(q)}catch(e){m=null}}let fedBest=null;if(window.MeaningEng){try{const v=await MeaningEng.embedText(q);if(v){for(const f of fed){for(const e of(f.entries||[])){if(e.vec){let sc=0;for(let i=0;i<v.length;i++)sc+=v[i]*e.vec[i];if(!fedBest||sc>fedBest.score)fedBest={score:sc,answer:e.answer}}}}}}catch(err){}}if(fedBest&&fedBest.score>=MEANING_THRESHOLD&&(!m||fedBest.score>m.score))return fedBest.answer;let cand=null;if(m&&m.score>=MEANING_THRESHOLD){const kb=bestKw(q);const kt=kb?(kb.kind==='topic'?kb.t.title:kb.t.t):null;if(kb&&kt!==m.target&&m.second&&m.second.target===kt&&Math.abs(m.score-m.second.score)<=TIE_MARGIN)cand=kb;else cand=fromMean(m)}if(!cand){const kb=bestKw(q);if(kb)cand=kb}if(!cand&&window.MeaningEng){try{const v=await MeaningEng.embedText(q);if(v){for(const f of fed){for(const e of(f.entries||[])){if(e.vec){let sc=0;for(let i=0;i<v.length;i++)sc+=v[i]*e.vec[i];if(sc>=MEANING_THRESHOLD)return e.answer}}}}}catch(err){}}if(!cand){missN++;lastTopic=null;lastFed=null;const base=MISSES[missN%MISSES.length];const subj=q.trim().split(/\s+/).slice(0,6).join(' ');return base+(subj?' (You asked about: '+subj+'.)':'')}return renderCand(cand)}
+function fromMean(m){if(!m||!m.target)return null;const c=CONV.find(x=>x.t===m.target);if(c)return{kind:'conv',t:c};const t=KB.find(x=>x.title===m.target);if(t)return{kind:'topic',t};for(const f of fed){const e=(f.entries||[]).find(x=>x.title===m.target);if(e)return{kind:'fed',t:e}}return null}
+function sPts(t){t=(t||'').trim();var ss=t.match(/[^.!?]+[.!?]+["']?/g)||[t];ss=ss.map(function(s){return s.trim()}).filter(Boolean);if(ss.length<=2)return[t];var ps=[],i=0;while(i<ss.length&&ps.length<5){var rem=ss.length-i,sl=5-ps.length;var tk=(sl===1)?rem:(rem<=sl?1:2);ps.push(ss.slice(i,i+tk).join(' '));i+=tk}return ps}
+function fPts(ps){return ps.map(function(p,ix){return (ix+1)+'. '+p}).join('\n\n')}
+function renderCand(c){lastFed=null;if(c.kind==='conv'){lastTopic=null;return c.t.answer}if(c.kind==='fed'){lastFed={a:c.t.answer};return c.t.answer}lastTopic=c.t;return fPts(c.t.points.slice(0,5))}
+function speakPlain(t){const eng=window.__VoiceEng;if(!eng)return;try{eng.speak(t)}catch(e){}}
+function msg(who,text){const d=document.createElement('div');const isBot=who!=='me';d.className='msg '+(isBot?'bot':'user');const bub=document.createElement('div');bub.className='bub';const sp=document.createElement('span');sp.textContent=text;bub.appendChild(sp);if(isBot){const av=document.createElement('img');av.className='av';av.src='assets/face-greg.webp';av.alt='Greg';d.appendChild(av);const tools=document.createElement('div');tools.className='tools';const b=document.createElement('button');b.type='button';b.className='mini hear';b.textContent='Hear';b.onclick=()=>speakPlain(text);tools.appendChild(b);const db=document.createElement('button');db.type='button';db.className='mini';db.textContent='Download answer';db.onclick=()=>{const blob=new Blob([text],{type:'text/plain'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='greg-answer.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};tools.appendChild(db);bub.appendChild(tools)}d.appendChild(bub);$('chatlog').appendChild(d);$('chatlog').scrollTop=$('chatlog').scrollHeight}
+let voiceOn=false;
+async function ask(q){q=(typeof q==='string'?q:$('chatin').value).trim();if(!q)return;$('chatin').value='';msg('me',q);const a=await converse(q);msg('bot',a);if(voiceOn)speakPlain(a)}
+$('comp').addEventListener('submit',e=>{e.preventDefault();ask()});
+$('vtog').onclick=()=>{voiceOn=!voiceOn;$('vtog').setAttribute('aria-pressed',voiceOn?'true':'false');$('vtog').textContent=voiceOn?'Voice on':'Voice off';if(voiceOn&&window.__VoiceEng){try{window.__VoiceEng.warmVoice()}catch(err){}}};
+msg('bot','Hello. I am Greg. I walk with men who want to be free of pornography: help in the urge moment, a trigger plan built before it, and a clean restart after a fall. Everything you write stays on this phone. If an urge is on you now, tap Urge Help on the Home tab.');
+const covEl=$('cov'),cv1El=$('cv1'),cv2El=$('cv2');
+function openCov(){cv1El.hidden=false;cv2El.hidden=true;covEl.classList.add('open')}
+function closeCov(){covEl.classList.remove('open')}
+(function buildBrowser(){const groups=[];const byG={};for(const e of KB){if(!byG[e.group]){byG[e.group]=[];groups.push(e.group)}byG[e.group].push(e)}for(const g of groups){const b=document.createElement('button');b.type='button';b.className='catb';const ic=document.createElement('span');ic.className='cic';ic.textContent=g.charAt(0);const nm=document.createElement('span');nm.className='cnm';nm.textContent=g;const ct=document.createElement('span');ct.className='cct';ct.textContent=byG[g].length+(byG[g].length===1?' thing':' things');nm.appendChild(ct);b.appendChild(ic);b.appendChild(nm);b.onclick=()=>{ $('ctitle').textContent=g;$('ilist').innerHTML='';for(const e of byG[g]){const it=document.createElement('button');it.type='button';it.className='itemb';it.textContent=e.title;const go=document.createElement('span');go.className='go';go.textContent='\u203a';it.appendChild(go);it.onclick=()=>{closeCov();const tt=$('ttxt');tt.innerHTML='';const bb=document.createElement('b');bb.textContent=g;tt.appendChild(bb);tt.appendChild(document.createTextNode(': '+e.title));$('trow').classList.add('show');showTab('chat',false);msg('me',e.title);lastTopic=e;lastFed=null;msg('bot',fPts(e.points.slice(0,5)))};$('ilist').appendChild(it)}cv1El.hidden=true;cv2El.hidden=false};$('cgrid').appendChild(b)}})();
+$('cbtn').onclick=openCov;$('cclose').onclick=closeCov;$('cclose2').onclick=closeCov;$('cback').onclick=()=>{cv2El.hidden=true;cv1El.hidden=false};covEl.addEventListener('click',ev=>{if(ev.target===covEl)closeCov()});$('tclr').onclick=()=>{$('trow').classList.remove('show')};
+$('feedFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const pack=JSON.parse(await f.text());if(!pack||!pack.name||!Array.isArray(pack.entries))throw new Error('shape');for(const en of pack.entries){if(!en.title||!Array.isArray(en.phrasings)||!en.answer)throw new Error('entry')}if(window.MeaningEng){for(const en of pack.entries){const v=await MeaningEng.embedText(en.phrasings[0]||en.title);if(v)en.vec=Array.from(v)}}fed=fed.filter(x=>x.name!==pack.name);fed.push(pack);S('fed',fed);actLog('Pack fed: '+pack.name);$('feedMsg').textContent='Loaded: '+pack.name+' ('+pack.entries.length+' entries).'}catch(err){$('feedMsg').textContent='That pack did not open cleanly, so nothing was loaded. The file must be a whole pack file, exactly as it came.'}});
+$('expBtn').onclick=()=>{const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('greg.'))data[k]=localStorage.getItem(k)}const blob=new Blob([JSON.stringify({gregBackup:1,data})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='greg-backup.json';a.click();actLog('Backup exported')};
+$('bakFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const b=JSON.parse(await f.text());if(!b||b.gregBackup!==1||!b.data)throw new Error('shape');for(const k of Object.keys(b.data))localStorage.setItem(k,b.data[k]);fed=J('fed',[]);actLog('Backup restored');$('bakMsg').textContent='Backup restored whole. Your record is back.';loadProfile();renderHome();renderTask();renderActs()}catch(err){$('bakMsg').textContent='That backup did not open cleanly, so nothing was restored. Your record is unchanged.'}});
+let delArm=false;$('delBtn').onclick=()=>{if(!delArm){delArm=true;$('delMsg').textContent='Tap once more to erase everything Greg holds on this phone. This cannot be undone.';return}const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('greg.'))ks.push(k)}ks.forEach(k=>localStorage.removeItem(k));location.reload()};
+loadProfile();renderHome();renderTask();renderActs();taskGate();
+</script>
+<script>function AnnaVoiceFactory(env){
+      var BASE = env.base || "assets/voice/";
+      var PACK = window.__ANNA_PACK || null;
+      var PACK_TEXT = window.__ANNA_PACK_TEXT || null;
+      var ort = null;
+      function note(m){ try{ env.note(m || ""); }catch(e){} }
+      function stageEl(){ try{ return env.stage(); }catch(e){ return null; } }
+      function setTalk(on){
+        var st = stageEl(); if(!st) return;
+        if(on) st.classList.add(env.talkClass); else st.classList.remove(env.talkClass);
+      }
+      /* ---- asset loading: pack first (downloaded file), else fetch ---- */
+      function b64ToBytes(b64){
+        var bin = atob(b64), u8 = new Uint8Array(bin.length);
+        for(var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        return u8;
+      }
+      /* Pure-JS gzip/DEFLATE decoder (RFC 1951/1952, puff-style
+         canonical Huffman decoding). It exists for one reason: every
+         engine asset is gzip-packed, and unpacking used to depend
+         entirely on DecompressionStream and the Blob-stream pipeline
+         around it — a chain that is missing or unreliable in some
+         iPhone web views, which silently cost Anna her own voice
+         there. This decoder was verified byte-for-byte against every
+         packed asset she carries, so when the stream path is absent
+         or fails, she unpacks her voice herself, in plain script. */
+      function inflateBytes(u8){
+        var LENX = [0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0];
+        var DSTX = [0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13];
+        var LBASE = [3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258];
+        var DBASE = [1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577];
+        var LEXT = [16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];
+        var pos = 0, i;
+        if(u8.length < 18 || u8[0] !== 0x1f || u8[1] !== 0x8b) throw new Error("not gzip");
+        var flg = u8[3]; pos = 10;
+        if(flg & 4){ var xlen = u8[pos] | (u8[pos + 1] << 8); pos += 2 + xlen; }
+        if(flg & 8){ while(pos < u8.length && u8[pos++]){} }
+        if(flg & 16){ while(pos < u8.length && u8[pos++]){} }
+        if(flg & 2) pos += 2;
+        var bitBuf = 0, bitCnt = 0;
+        function bits(n){
+          while(bitCnt < n){
+            bitBuf |= (pos < u8.length ? u8[pos++] : 0) << bitCnt;
+            bitCnt += 8;
+          }
+          var v = n ? (bitBuf & ((1 << n) - 1)) : 0;
+          bitBuf >>>= n; bitCnt -= n;
+          return v;
+        }
+        function buildHuff(lengths){
+          var max = 0, i2;
+          for(i2 = 0; i2 < lengths.length; i2++) if(lengths[i2] > max) max = lengths[i2];
+          var counts = [], offs = [], symbols = [];
+          for(i2 = 0; i2 <= max; i2++) counts[i2] = 0;
+          for(i2 = 0; i2 < lengths.length; i2++) if(lengths[i2]) counts[lengths[i2]]++;
+          offs[1] = 0;
+          for(i2 = 1; i2 < max; i2++) offs[i2 + 1] = offs[i2] + counts[i2];
+          for(i2 = 0; i2 < lengths.length; i2++) if(lengths[i2]) symbols[offs[lengths[i2]]++] = i2;
+          return { counts: counts, symbols: symbols, max: max };
+        }
+        function decodeSym(h){
+          var code = 0, first = 0, index = 0, len;
+          for(len = 1; len <= h.max; len++){
+            code |= bits(1);
+            var count = h.counts[len];
+            if(code - count < first) return h.symbols[index + (code - first)];
+            index += count;
+            first = (first + count) << 1;
+            code <<= 1;
+          }
+          throw new Error("bad code");
+        }
+        var out = [], fixedLit = null, fixedDist = null;
+        function getFixed(){
+          if(fixedLit) return;
+          var ll = [], dd = [], i3;
+          for(i3 = 0; i3 < 288; i3++) ll.push(i3 < 144 ? 8 : (i3 < 256 ? 9 : (i3 < 280 ? 7 : 8)));
+          for(i3 = 0; i3 < 32; i3++) dd.push(5);
+          fixedLit = buildHuff(ll); fixedDist = buildHuff(dd);
+        }
+        var last = 0;
+        while(!last){
+          last = bits(1);
+          var type = bits(2);
+          if(type === 0){
+            bitBuf = 0; bitCnt = 0;
+            var slen = u8[pos] | (u8[pos + 1] << 8); pos += 4;
+            for(i = 0; i < slen; i++) out.push(u8[pos++]);
+          } else {
+            var litH, distH;
+            if(type === 1){ getFixed(); litH = fixedLit; distH = fixedDist; }
+            else if(type === 2){
+              var hlit = bits(5) + 257, hdist = bits(5) + 1, hclen = bits(4) + 4;
+              var cl = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+              for(i = 0; i < hclen; i++) cl[LEXT[i]] = bits(3);
+              var clH = buildHuff(cl);
+              var lens = [];
+              while(lens.length < hlit + hdist){
+                var cs = decodeSym(clH);
+                if(cs < 16) lens.push(cs);
+                else if(cs === 16){ var rp = bits(2) + 3, pv = lens[lens.length - 1]; while(rp--) lens.push(pv); }
+                else if(cs === 17){ var rp2 = bits(3) + 3; while(rp2--) lens.push(0); }
+                else { var rp3 = bits(7) + 11; while(rp3--) lens.push(0); }
+              }
+              litH = buildHuff(lens.slice(0, hlit));
+              distH = buildHuff(lens.slice(hlit));
+            } else throw new Error("bad btype");
+            for(;;){
+              var sym = decodeSym(litH);
+              if(sym < 256){ out.push(sym); }
+              else if(sym === 256){ break; }
+              else {
+                var li = sym - 257;
+                var length = LBASE[li] + bits(LENX[li]);
+                var dsym = decodeSym(distH);
+                var dist = DBASE[dsym] + bits(DSTX[dsym]);
+                var start = out.length - dist;
+                for(i = 0; i < length; i++) out.push(out[start + i]);
+              }
+            }
+          }
+        }
+        return new Uint8Array(out);
+      }
+      function gunzip(buf){
+        var head = new Uint8Array(buf.slice(0, 2));
+        if(!(head[0] === 0x1f && head[1] === 0x8b)) return Promise.resolve(buf);
+        /* Her own decoder first, always: unpacking no longer depends
+           on the browser's stream decompression or the Blob-stream
+           pipeline around it — the chain that is missing or unreliable
+           in iPhone web views, and that cost her first her voice and
+           then her ears. The stream path survives only as a fallback
+           for a file her own decoder cannot read. */
+        try{ return Promise.resolve(inflateBytes(new Uint8Array(buf)).buffer); }
+        catch(e){
+          if(window.DecompressionStream){
+            try{
+              var stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
+              return new Response(stream).arrayBuffer();
+            }catch(e2){ return Promise.reject(e); }
+          }
+          return Promise.reject(e);
+        }
+      }
+      function loadBytes(rel){
+        if(PACK_TEXT && PACK_TEXT[rel]){
+          var el = document.getElementById(PACK_TEXT[rel]);
+          if(el){
+            var e = JSON.parse(el.textContent);
+            if(el.parentNode) el.parentNode.removeChild(el);
+            delete PACK_TEXT[rel];
+            var lu8 = b64ToBytes(e.b);
+            return e.g ? gunzip(lu8.buffer) : Promise.resolve(lu8.buffer);
+          }
+        }
+        if(PACK && PACK[rel]){
+          var e = PACK[rel], u8 = b64ToBytes(e.b);
+          return e.g ? gunzip(u8.buffer) : Promise.resolve(u8.buffer);
+        }
+        return fetch(BASE + rel).then(function(r){
+          if(!r.ok) throw new Error("asset " + rel);
+          return r.arrayBuffer();
+        }).then(function(buf){
+          return /\.bin$/.test(rel) ? gunzip(buf) : buf;
+        });
+      }
+      function loadText(rel){
+        return loadBytes(rel).then(function(buf){ return new TextDecoder("utf-8").decode(buf); });
+      }
+      function loadScript(src){
+        return new Promise(function(res, rej){
+          var s = document.createElement("script");
+          s.src = src; s.onload = function(){ res(); }; s.onerror = function(){ rej(new Error("script " + src)); };
+          document.head.appendChild(s);
+        });
+      }
+      /* ---- Blob bridge: her engines load their WebAssembly from
+         blob: URLs, and iPhone web views refuse fetch and XHR to
+         blob: URLs when the page itself was opened from a file (her
+         downloaded file opened inside an app) — the runtime and the
+         phonemizer then never start, and her voice never sounds.
+         Desktop browsers allow those loads,
+         which is why she passed every desktop test and still failed
+         on the phone. The bridge keeps the bytes of every engine
+         blob we mint and answers fetch/XHR for exactly those URLs
+         from memory; every other request passes through untouched. */
+      var blobBytes = {};
+      var blobBridgeDone = false;
+      function installBlobBridge(){
+        if(blobBridgeDone) return;
+        blobBridgeDone = true;
+        if(typeof window.fetch === "function"){
+          var realFetch = window.fetch.bind(window);
+          window.fetch = function(input, init){
+            var url = typeof input === "string" ? input : (input && input.url) || "";
+            var hit = blobBytes[url];
+            if(hit){
+              return Promise.resolve(new Response(hit.bytes.slice(0), { status: 200, headers: { "Content-Type": hit.type } }));
+            }
+            return realFetch(input, init);
+          };
+        }
+        if(window.XMLHttpRequest){
+          var RealXHR = window.XMLHttpRequest;
+          var realOpen = RealXHR.prototype.open, realSend = RealXHR.prototype.send;
+          RealXHR.prototype.open = function(method, url){
+            try{ this.__annaBlobUrl = url; }catch(e){}
+            return realOpen.apply(this, arguments);
+          };
+          RealXHR.prototype.send = function(){
+            var hit = blobBytes[this.__annaBlobUrl];
+            if(!hit) return realSend.apply(this, arguments);
+            var xhr = this, buf = hit.bytes;
+            if(buf instanceof Uint8Array) buf = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
+            setTimeout(function(){
+              try{
+                Object.defineProperty(xhr, "readyState", { value: 4, configurable: true });
+                Object.defineProperty(xhr, "status", { value: 200, configurable: true });
+                Object.defineProperty(xhr, "response", { value: xhr.responseType === "arraybuffer" ? buf : "", configurable: true });
+              }catch(e){}
+              if(xhr.onreadystatechange) xhr.onreadystatechange();
+              if(xhr.onload) xhr.onload();
+              if(xhr.onloadend) xhr.onloadend();
+            }, 0);
+          };
+        }
+      }
+      /* ---- ONNX runtime, shared by her voice and her ears ---- */
+      var ortReady = null;
+      function ensureOrt(){
+        if(ort) return Promise.resolve(ort);
+        if(ortReady) return ortReady;
+        var lib = window.ort ? Promise.resolve() : loadScript(BASE + "ort.min.js");
+        ortReady = lib.then(function(){
+          ort = window.ort;
+          ort.env.wasm.numThreads = 1;
+          try{ ort.env.logLevel = "error"; }catch(e){}
+          /* One runtime build only — the first one this browser can
+             actually run — instead of all three at once. The old way
+             decompressed ~31 MB of WASM and held it all in memory
+             before Anna could say a word; iPhone web views live under
+             a tight memory ceiling, and that weight could kill her
+             voice (and her ears) before either started. The SIMD build
+             is tried first and the module itself is validated: a
+             browser without SIMD rejects it at validation and she
+             falls back to the plain build. The threaded build is never
+             loaded — it needs a shared memory that only
+             cross-origin-isolated pages may have, and threads are set
+             to 1 above. Whichever file name the runtime asks for, it
+             is handed the one build proven runnable here. */
+          return loadBytes("ort-wasm-simd.wasm.bin").then(function(b){
+            if(WebAssembly.validate(new Uint8Array(b))) return b;
+            return loadBytes("ort-wasm.wasm.bin").then(function(b2){
+              if(!WebAssembly.validate(new Uint8Array(b2))) throw new Error("no runnable wasm build");
+              return b2;
+            });
+          });
+        }).then(function(buf){
+          var url = URL.createObjectURL(new Blob([buf], { type:"application/wasm" }));
+          installBlobBridge();
+          blobBytes[url] = { bytes: new Uint8Array(buf), type: "application/wasm" };
+          ort.env.wasm.wasmPaths = {
+            "ort-wasm-simd-threaded.wasm": url,
+            "ort-wasm-simd.wasm": url,
+            "ort-wasm-threaded.wasm": url,
+            "ort-wasm.wasm": url
+          };
+          return ort;
+        }).catch(function(e){ ortReady = null; throw e; });
+        return ortReady;
+      }
+      /* ---- SPEAKING: Piper (her own voice) ---- */
+      var phonUrls = null, phonReady = null, phonBytes = null;
+      function exactBuffer(u8){
+        return u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength);
+      }
+      function ensurePhonemizer(){
+        if(phonReady) return phonReady;
+        var lib = window.createPiperPhonemize ? Promise.resolve() : loadScript(BASE + "piper_phonemize.js");
+        phonReady = lib.then(function(){
+          return Promise.all([ loadBytes("piper_phonemize.wasm.bin"), loadBytes("piper_phonemize.data.bin") ]);
+        }).then(function(r){
+          /* The phonemizer is handed its wasm and its data package
+             from memory (wasmBinary + getPreloadedPackage in
+             phonemize()), so it never fetches a blob: URL at all.
+             The blob URLs are still minted and registered with the
+             bridge, so any other load path the module tries is
+             answered from memory too. */
+          phonBytes = { wasm: exactBuffer(new Uint8Array(r[0])), data: exactBuffer(new Uint8Array(r[1])) };
+          phonUrls = {
+            wasm: URL.createObjectURL(new Blob([r[0]], { type:"application/wasm" })),
+            data: URL.createObjectURL(new Blob([r[1]], { type:"application/octet-stream" }))
+          };
+          installBlobBridge();
+          blobBytes[phonUrls.wasm] = { bytes: new Uint8Array(phonBytes.wasm), type: "application/wasm" };
+          blobBytes[phonUrls.data] = { bytes: new Uint8Array(phonBytes.data), type: "application/octet-stream" };
+          return phonUrls;
+        }).catch(function(e){ phonReady = null; throw e; });
+        return phonReady;
+      }
+      var piperCfg = null, piperSession = null, piperReady = null;
+      function ensurePiper(){
+        if(piperSession) return Promise.resolve(piperSession);
+        if(piperReady) return piperReady;
+        piperReady = Promise.all([ ensureOrt(), ensurePhonemizer(), loadText("piper/en_US-joe-medium.onnx.json"), loadBytes("piper/en_US-joe-medium.onnx.bin") ])
+          .then(function(r){
+            piperCfg = JSON.parse(r[2]);
+            return ort.InferenceSession.create(r[3]);
+          }).then(function(sess){
+            piperSession = sess;
+            /* The moment her voice first exists, pay its first-run
+               costs in the background: one tiny synthesis through the
+               whole pipe (phonemize + run), its audio thrown away
+               unheard — never played, no fake sound. The first real
+               answer then starts from a warm engine instead of
+               paying the phonemizer's first instantiation and the
+               session's first run on top of its own wait. The
+               session itself is never torn down between replies. */
+            phonemize("Hi.").then(runPiper).catch(function(){});
+            return sess;
+          }).catch(function(e){ piperReady = null; throw e; });
+        return piperReady;
+      }
+      function phonemize(text){
+        return ensurePhonemizer().then(function(){
+          return new Promise(function(res, rej){
+            var done = false;
+            var mod = {
+              print: function(s){
+                if(done) return;
+                try{
+                  var j = JSON.parse(s);
+                  if(j && j.phoneme_ids){ done = true; res(j.phoneme_ids); }
+                }catch(e){}
+              },
+              printErr: function(){},
+              wasmBinary: phonBytes ? phonBytes.wasm : undefined,
+              getPreloadedPackage: function(){ return phonBytes ? phonBytes.data : null; },
+              locateFile: function(f){
+                if(/\.wasm$/.test(f)) return phonUrls.wasm;
+                if(/\.data$/.test(f)) return phonUrls.data;
+                return f;
+              }
+            };
+            var p = window.createPiperPhonemize(mod);
+            Promise.resolve(p).then(function(m){
+              try{
+                m.callMain(["-l", piperCfg.espeak.voice, "--input", JSON.stringify([{ text:text }]), "--espeak_data", "/espeak-ng-data"]);
+                if(!done) rej(new Error("no phonemes"));
+              }catch(e){ if(!done) rej(e); }
+            }, rej);
+          });
+        });
+      }
+      function runPiper(ids){
+        var inf = piperCfg.inference;
+        var feeds = {
+          input: new ort.Tensor("int64", ids, [1, ids.length]),
+          input_lengths: new ort.Tensor("int64", [ids.length], [1]),
+          /* length_scale below the model's own 1.0: she speaks at a
+             natural, brisker pace (Joel: her voice was too slow) —
+             the old 1.05 multiplier stretched every word out. */
+          scales: new ort.Tensor("float32", new Float32Array([inf.noise_scale, inf.length_scale * 0.92, inf.noise_w]), [3])
+        };
+        return piperSession.run(feeds).then(function(out){ return out.output.data; });
+      }
+      function splitSentences(t){
+        var parts = (t || "").replace(/\s+/g, " ").match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g) || [t];
+        var sents = [];
+        parts.forEach(function(s){
+          s = s.replace(/^\s+|\s+$/g, ""); if(s) sents.push(s);
+        });
+        if(!sents.length) return [t || ""];
+        /* First sound fast: the first spoken chunk is the first
+           sentence alone, capped near 120 characters — a long first
+           sentence is cut at its last clause boundary inside that
+           cap and its tail joins the chunks after. Synthesizing one
+           short chunk is what lets her start speaking almost at
+           once; the rest keeps the settled packing (sentences
+           grouped up to 240 characters) and streams underneath it,
+           and the 0.92 length scale in runPiper is untouched. */
+        var chunks = [], first = sents.shift();
+        if(first.length > 120){
+          var head = first.slice(0, 120), cut = -1, cutLen = 0;
+          [", ", "; ", ": ", " — "].forEach(function(sp){
+            var i = head.lastIndexOf(sp);
+            if(i > cut){ cut = i; cutLen = sp.length; }
+          });
+          if(cut > 40){
+            sents.unshift(first.slice(cut + cutLen));
+            first = first.slice(0, cut + 1).replace(/\s+$/, "");
+          }
+        }
+        chunks.push(first);
+        var cur = "";
+        sents.forEach(function(s){
+          if(cur && (cur + " " + s).length > 240){ chunks.push(cur); cur = s; }
+          else cur = cur ? cur + " " + s : s;
+        });
+        if(cur) chunks.push(cur);
+        return chunks;
+      }
+      function pcmToWav(pcm, sampleRate){
+        var n = pcm.length, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+        function wstr(off, s){ for(var i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); }
+        wstr(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); wstr(8, "WAVE"); wstr(12, "fmt ");
+        v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+        v.setUint32(24, sampleRate, true); v.setUint32(28, sampleRate * 2, true);
+        v.setUint16(32, 2, true); v.setUint16(34, 16, true); wstr(36, "data"); v.setUint32(40, n * 2, true);
+        for(var i = 0; i < n; i++){
+          var x = pcm[i]; if(x > 1) x = 1; if(x < -1) x = -1;
+          v.setInt16(44 + i * 2, x * 32767, true);
+        }
+        return buf;
+      }
+      var audioEl = document.createElement("audio");
+      audioEl.setAttribute("playsinline", "");
+      document.body.appendChild(audioEl);
+      var speakSeq = 0, talkSafety = null;
+      function stopAudio(){
+        try{ audioEl.pause(); }catch(e){}
+        setTalk(false);
+        if(talkSafety){ clearTimeout(talkSafety); talkSafety = null; }
+      }
+      audioEl.addEventListener("ended", function(){ setTalk(false); });
+      audioEl.addEventListener("error", function(){ setTalk(false); });
+      function playPcm(pcm, sampleRate){
+        var url = URL.createObjectURL(new Blob([pcmToWav(pcm, sampleRate)], { type:"audio/wav" }));
+        stopAudio();
+        audioEl.src = url;
+        setTalk(true);
+        talkSafety = setTimeout(function(){ setTalk(false); }, (pcm.length / sampleRate) * 1000 + 2500);
+        function tryPlay(){
+          var pr = audioEl.play();
+          if(pr && pr.then) return pr;
+          return Promise.resolve();
+        }
+        /* "played", "blocked" or "failed". Only a NotAllowedError is
+           "blocked": the phone refusing playback no tap unlocked. An
+           AbortError is the app interrupting its own element (a new
+           load, a pause), not a refusal — the same clip is retried
+           once, after it can play, instead of the answer being given
+           up on. Any other rejection is "failed". A swallowed
+           rejection used to leave her silent, and a misread AbortError
+           used to hand her answer to a voice that is not hers; neither
+           happens now — her own voice is the only voice she has. */
+        return tryPlay().then(function(){ return "played"; }, function(err){
+          if(err && err.name === "AbortError"){
+            return new Promise(function(res){
+              var done = false;
+              function retry(){
+                if(done) return;
+                done = true;
+                audioEl.removeEventListener("canplay", retry);
+                tryPlay().then(function(){ res("played"); }, function(err2){
+                  setTalk(false);
+                  res(err2 && err2.name === "NotAllowedError" ? "blocked" : "failed");
+                });
+              }
+              audioEl.addEventListener("canplay", retry);
+              setTimeout(retry, 700);
+            });
+          }
+          setTalk(false);
+          return (err && err.name === "NotAllowedError") ? "blocked" : "failed";
+        });
+      }
+      /* iPhones only let a sound play aloud after the element itself
+         has been played inside a real tap. The first tap anywhere
+         primes her audio element with a breath of silence, so her own
+         voice — synthesized seconds later, outside any tap — is
+         allowed to sound when it is ready. */
+      var audioPrimed = false;
+      function primeAudio(){
+        if(audioPrimed) return;
+        /* Latched on the first attempt, before the priming play is
+           heard from. The old way latched only when that play
+           resolved, so when the app's own churn interrupted it, the
+           next tap primed again — pointing the shared element at a
+           breath of silence in the middle of her own speech. */
+        audioPrimed = true;
+        try{
+          var url = URL.createObjectURL(new Blob([pcmToWav(new Float32Array(240), 22050)], { type:"audio/wav" }));
+          audioEl.src = url;
+          var pr = audioEl.play();
+          if(pr && pr.then) pr.then(function(){}, function(){});
+        }catch(e){}
+      }
+      document.addEventListener("pointerdown", primeAudio);
+      document.addEventListener("touchend", primeAudio);
+      var piperFailed = false, piperAnnounced = false;
+      /* Speed (Joel: "it works but it's too slow — the voice"): she
+         used to synthesize her WHOLE answer in silence, chunk after
+         chunk, and only then play it, so a long answer meant a long
+         wait before any sound. Now the first chunk plays the moment
+         it is ready while the rest is synthesized underneath it, and
+         the remainder follows as one clip. First sound comes after
+         one sentence, not after the whole reply. */
+      function piperSpeak(text){
+        var seq = ++speakSeq;
+        return ensurePiper().then(function(){
+          var chunks = splitSentences(text), rate = piperCfg.audio.sample_rate;
+          if(chunks.length < 2){
+            return phonemize(chunks[0] || "").then(runPiper).then(function(pcm){
+              if(seq !== speakSeq) return "stale";
+              return playPcm(pcm, rate);
+            });
+          }
+          var rest = [], chain = Promise.resolve();
+          return phonemize(chunks[0]).then(runPiper).then(function(pcm1){
+            if(seq !== speakSeq) return "stale";
+            chunks.slice(1).forEach(function(c){
+              chain = chain.then(function(){
+                if(seq !== speakSeq) throw new Error("superseded");
+                return phonemize(c).then(runPiper).then(function(pcm){
+                  for(var i = 0; i < pcm.length; i++) rest.push(pcm[i]);
+                });
+              });
+            });
+            var firstPlay = playPcm(pcm1, rate);
+            var firstDur = new Promise(function(res){ setTimeout(res, (pcm1.length / rate) * 1000 + 80); });
+            return firstPlay.then(function(res){
+              if(res !== "played") return res;
+              return Promise.all([ chain, firstDur ]).then(function(){
+                if(seq !== speakSeq || !rest.length) return "played";
+                return playPcm(new Float32Array(rest), rate).then(function(){ return "played"; });
+              }, function(){
+                if(seq !== speakSeq) throw new Error("superseded");
+                return "played";
+              });
+            });
+          });
+        });
+      }
+      function speakResult(res, text){
+        if(res === "blocked"){
+          /* Her voice started fine — the phone only refused to let it
+             play aloud. That is not a voice failure, and no other
+             voice takes her place: she stays silent for this answer,
+             the note says why, and her own voice stays the voice for
+             the next tap (Listen buttons are taps, so they always
+             play her). */
+          note("Her own voice is ready, but this phone would not let it play aloud just then. Tap Listen on any answer to hear her own voice.");
+          return;
+        }
+        if(res === "failed"){
+          /* Playback itself failed. The failure is recorded where it
+             can be found, the note says so plainly, and she stays
+             silent — her own voice is the only voice she has. */
+          try{
+            window.__annaVoiceError = "playback failed";
+            if(window.console && console.error) console.error("Anna voice playback failed");
+          }catch(e){}
+          note("Her own voice couldn't play that answer aloud. Tap Listen on any answer to try her voice again.");
+          return;
+        }
+        if(res === "played" && !piperAnnounced){
+          piperAnnounced = true;
+          note("Read-aloud voice, inside this app. Nothing leaves your phone.");
+        }
+      }
+      function speak(text){
+        if(!text) return;
+        stopAudio();
+        if(piperFailed){ return; }
+        if(!piperSession) note("Loading the read-aloud voice. It lives inside this app…");
+        piperSpeak(text).then(function(res){ speakResult(res, text); }).catch(function(e){
+          if(e && e.message === "superseded") return;
+          /* One full retry before she gives up: a first failure on a
+             phone is as often a transient load as a real limit, and
+             she should not lose her voice for the whole session
+             because of one bad moment. */
+          piperSpeak(text).then(function(res){ speakResult(res, text); }).catch(function(e2){
+            if(e2 && e2.message === "superseded") return;
+            piperFailed = true;
+            /* Keep the real reason where it can be found: the note
+               stays gentle for him, but the failure is recorded, not
+               swallowed (a swallowed error is what let the blob-load
+               failure ship unseen). */
+            try{
+              window.__annaVoiceError = String((e2 && e2.message) || e2 || "unknown");
+              if(window.console && console.error) console.error("Anna voice failed:", e2);
+            }catch(e3){}
+            note("Her own voice couldn't start on this phone, so she is silent. Her answers are here in writing.");
+          });
+        });
+      }
+      return {
+        speak: speak,
+        warm: function(){ primeAudio(); piperFailed = false; ensurePiper().catch(function(){}); },
+        /* Her voice alone, without her ears: warming speech at app
+           open and on question-box focus must not drag the Whisper
+           load along with it. */
+        warmVoice: function(){ primeAudio(); piperFailed = false; ensurePiper().catch(function(){}); },
+        stop: function(){ speakSeq++; stopAudio(); },
+        note: note,
+        _test: { ensurePiper: ensurePiper, phonemize: phonemize, runPiper: runPiper, ort: function(){ return ort; }, piperCfg: function(){ return piperCfg; }, ensureOrt: ensureOrt, loadBytes: loadBytes }
+      };
+    }</script>
+<script>function AnnaMeaningFactory(cfg){
+      var THRESH = cfg.threshold || 0.40;
+      var TIE = cfg.tieMargin != null ? cfg.tieMargin : 0.03;
+      var MAXLEN = 96;
+      var vocabMap = null, entries = null, session = null, ortRef = null, readyP = null;
+      function isCjk(cp){
+        return (cp >= 0x4e00 && cp <= 0x9fff) || (cp >= 0x3400 && cp <= 0x4dbf) ||
+          (cp >= 0x20000 && cp <= 0x2a6df) || (cp >= 0x2a700 && cp <= 0x2b73f) ||
+          (cp >= 0x2b740 && cp <= 0x2b81f) || (cp >= 0x2b820 && cp <= 0x2ceaf) ||
+          (cp >= 0xf900 && cp <= 0xfaff) || (cp >= 0x2f800 && cp <= 0x2fa1f);
+      }
+      function normalizeText(text){
+        /* BertNormalizer as configured for this model: clean text,
+           spaces around Chinese characters, accents stripped, lowercased. */
+        var s = String(text == null ? "" : text), out = "", i, ch, cp;
+        for(i = 0; i < s.length; i++){
+          ch = s[i]; cp = ch.charCodeAt(0);
+          if(cp === 0 || cp === 0xfffd || (cp < 32 && ch !== "\t" && ch !== "\n" && ch !== "\r")) continue;
+          if(ch === "\t" || ch === "\n" || ch === "\r"){ out += " "; continue; }
+          if(isCjk(cp)){ out += " " + ch + " "; continue; }
+          out += ch;
+        }
+        out = out.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        return out.toLowerCase();
+      }
+      function preTokenize(text){
+        /* BertPreTokenizer: split on whitespace, punctuation isolated. */
+        var words = normalizeText(text).split(/\s+/).filter(Boolean), out = [];
+        words.forEach(function(w){
+          var cur = "";
+          for(var i = 0; i < w.length; i++){
+            var ch = w[i];
+            if(/\p{P}/u.test(ch)){
+              if(cur) out.push(cur);
+              out.push(ch); cur = "";
+            } else cur += ch;
+          }
+          if(cur) out.push(cur);
+        });
+        return out;
+      }
+      function wordPiece(word){
+        if(word.length > 100) return [vocabMap["[UNK]"]];
+        var ids = [], start = 0;
+        while(start < word.length){
+          var end = word.length, id = null;
+          while(start < end){
+            var sub = word.slice(start, end);
+            if(start > 0) sub = "##" + sub;
+            if(vocabMap[sub] != null){ id = vocabMap[sub]; break; }
+            end--;
+          }
+          if(id == null) return [vocabMap["[UNK]"]];
+          ids.push(id); start = end;
+        }
+        return ids;
+      }
+      function tokenize(text){
+        var ids = [vocabMap["[CLS]"]];
+        preTokenize(text).forEach(function(w){
+          wordPiece(w).forEach(function(id){ if(ids.length < MAXLEN - 1) ids.push(id); });
+        });
+        ids.push(vocabMap["[SEP]"]);
+        return ids;
+      }
+      function embed(text){
+        var ids = tokenize(text), n = ids.length;
+        var inputIds = new BigInt64Array(n), att = new BigInt64Array(n), typ = new BigInt64Array(n);
+        for(var i = 0; i < n; i++){ inputIds[i] = BigInt(ids[i]); att[i] = 1n; }
+        var feeds = {
+          input_ids: new ortRef.Tensor("int64", inputIds, [1, n]),
+          attention_mask: new ortRef.Tensor("int64", att, [1, n]),
+          token_type_ids: new ortRef.Tensor("int64", typ, [1, n])
+        };
+        return session.run(feeds).then(function(out){
+          var data = out.last_hidden_state.data, dim = 384, vec = new Float32Array(dim), k, d;
+          for(k = 0; k < n; k++) for(d = 0; d < dim; d++) vec[d] += data[k * dim + d];
+          var norm = 0;
+          for(d = 0; d < dim; d++){ vec[d] /= n; norm += vec[d] * vec[d]; }
+          norm = Math.sqrt(norm) || 1;
+          for(d = 0; d < dim; d++) vec[d] /= norm;
+          return vec;
+        });
+      }
+      function ready(){
+        if(readyP) return readyP;
+        readyP = Promise.all([ cfg.loadText(cfg.vocab), cfg.loadText(cfg.vectors), cfg.loadBytes(cfg.model), cfg.getOrt() ])
+          .then(function(r){
+            var vocabArr = JSON.parse(r[0]), meta = JSON.parse(r[1]);
+            vocabMap = {};
+            vocabArr.forEach(function(tok, ix){ vocabMap[tok] = ix; });
+            entries = meta.entries.map(function(e){
+              var bin = atob(e.v), v = new Float32Array(bin.length), norm = 0, i;
+              for(i = 0; i < bin.length; i++){ var b = bin.charCodeAt(i); if(b > 127) b -= 256; v[i] = b * e.s; norm += v[i] * v[i]; }
+              norm = Math.sqrt(norm) || 1;
+              for(i = 0; i < v.length; i++) v[i] /= norm;
+              return { t: e.t, v: v };
+            });
+            ortRef = r[3];
+            return ortRef.InferenceSession.create(r[2]);
+          }).then(function(sess){
+            session = sess; return true;
+          }).catch(function(e){ readyP = null; throw e; });
+        return readyP;
+      }
+      /* Rank every target by its single closest phrasing. Returns
+         { target, score, second } or null when the engine is not up.
+         Keyword scores, when the caller supplies them, break near-ties
+         only — meaning leads, words arbitrate. */
+      function match(text, tieBreak){
+        return ready().then(function(){ return embed(text); }).then(function(vec){
+          var best = {}, order = [];
+          entries.forEach(function(e){
+            var s = 0, i;
+            for(i = 0; i < vec.length; i++) s += vec[i] * e.v[i];
+            if(!best[e.t] || s > best[e.t].score){ if(!best[e.t]) order.push(e.t); best[e.t] = { target: e.t, score: s }; }
+          });
+          var ranked = order.map(function(t){ return best[t]; }).sort(function(a, b){ return b.score - a.score; });
+          var top = ranked[0], second = ranked[1] || null;
+          if(top && second && tieBreak && (top.score - second.score) <= TIE){
+            var kt = tieBreak(top.target), ks = tieBreak(second.target);
+            if(ks > kt){ var tmp = top; top = second; second = tmp; }
+          }
+          return { target: top.target, score: top.score, second: second ? { target: second.target, score: second.score } : null, threshold: THRESH };
+        }).catch(function(){ return null; });
+      }
+      function embedText(text){
+        return ready().then(function(){ return embed(text); });
+      }
+      return { ready: ready, match: match, threshold: THRESH, embedText: embedText };
+    }</script>
+<script>window.CLIPS={};
+var VoiceEng = window.AnnaVoiceFactory({base:'assets/voice/', talkClass:'tk', listenClass:'ls', note:function(m){}, stage:function(){ return document.getElementById('face'); }, fallbackSpeak:function(t){}});
+window.__VoiceEng = VoiceEng;
+window.__MeaningEng = window.AnnaMeaningFactory({threshold:0.40, tieMargin:0.03, model:'model_quantized.onnx.bin', vocab:'vocab.json', vectors:'vectors.json', getOrt:function(){ return VoiceEng._test.ensureOrt(); }, loadBytes:function(rel){ return VoiceEng._test.loadBytes('meaning/'+rel); }, loadText:function(rel){ return VoiceEng._test.loadBytes('meaning/'+rel).then(function(b){ return new TextDecoder('utf-8').decode(b); }); }});
+window.MeaningEng = { match: function(q){ return window.__MeaningEng.match(q, function(tid){ return 0; }); }, embedText: function(t){ return window.__MeaningEng.embedText(t); } };
+if('serviceWorker' in navigator){ addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }</script>
+</body></html>

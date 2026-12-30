@@ -8,7 +8,7 @@
 // LIMIT phones may be active. When all are taken, a new phone may replace the oldest one only if
 // no phone was added in the last MOVE_DAYS: a buyer who upgrades his phone is never locked out,
 // but a code posted in a group can only move to one new phone a month.
-const OK = ['anna', 'caroline'];
+const OK = ['anna', 'caroline', 'greg'];
 const LIMIT = 2;
 const MOVE_DAYS = 30;
 const DAY = 86400000;

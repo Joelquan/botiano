@@ -6,7 +6,7 @@
 // A cleared browser looks like a new phone, so a proven buyer always gets in: if both places are
 // taken, this phone takes the oldest one. Never more than two phones are active at once.
 // Uses the same STRIPE_SECRET_KEY as verify.js. No other service, no database.
-const OK = ['anna', 'caroline'];
+const OK = ['anna', 'caroline', 'greg'];
 const TRIES = 8, WINDOW = 10 * 60000; // slows down guessing: tries per address per 10 minutes
 const LIMIT = 2, MAX_WRONG = 8, DAY = 86400000;
 const seen = new Map();

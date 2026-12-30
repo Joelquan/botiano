@@ -1,0 +1,27 @@
+{
+ "name": "Greg, Porn-Freedom Specialist",
+ "short_name": "Greg",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "background_color": "#17191d",
+ "theme_color": "#23272e",
+ "description": "A private Scripture companion for the urge moment: urge help, a trigger plan, and a clean restart. Everything stays on your phone.",
+ "icons": [
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}
