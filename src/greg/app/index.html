@@ -1006,4 +1006,5 @@ window.__VoiceEng = VoiceEng;
 window.__MeaningEng = window.AnnaMeaningFactory({threshold:0.40, tieMargin:0.03, model:'model_quantized.onnx.bin', vocab:'vocab.json', vectors:'vectors.json', getOrt:function(){ return VoiceEng._test.ensureOrt(); }, loadBytes:function(rel){ return VoiceEng._test.loadBytes('meaning/'+rel); }, loadText:function(rel){ return VoiceEng._test.loadBytes('meaning/'+rel).then(function(b){ return new TextDecoder('utf-8').decode(b); }); }});
 window.MeaningEng = { match: function(q){ return window.__MeaningEng.match(q, function(tid){ return 0; }); }, embedText: function(t){ return window.__MeaningEng.embedText(t); } };
 if('serviceWorker' in navigator){ addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }</script>
+<script src="./banks.js"></script><script src="./banks-ui.js"></script>
 </body></html>
