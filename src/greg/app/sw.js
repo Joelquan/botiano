@@ -1,4 +1,4 @@
-const CACHE='greg-5cc3ab8a';
+const CACHE='greg-3e03a49b';
 const FILES=["./", "./index.html", "./gate.js", "./banks.js", "./banks-ui.js", "./assets/fonts/dm-serif.woff2", "./manifest.webmanifest", "./apple-touch-icon.png", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./assets/face-greg.webp", "./assets/voice/ort-wasm-simd.wasm.bin", "./assets/voice/ort.min.js", "./assets/voice/piper_phonemize.data.bin", "./assets/voice/piper_phonemize.js", "./assets/voice/piper_phonemize.wasm.bin", "./assets/voice/piper/en_US-joe-medium.onnx.bin", "./assets/voice/piper/en_US-joe-medium.onnx.json", "./assets/voice/meaning/model_quantized.onnx.bin", "./assets/voice/meaning/vectors.json", "./assets/voice/meaning/vocab.json"];
 // Big files under assets/ are copied from the old version on the phone instead of downloaded again.
 // If you ever change one of them, give it a new name or a ?v= tag so phones fetch the new one.
