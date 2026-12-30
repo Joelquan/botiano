@@ -4,6 +4,8 @@
 (function(){
   var ON = true;
   var app = (document.currentScript && document.currentScript.dataset.specialist) || '';
+  // Owner test copy only: on the private, sign-in-protected greg-test preview, Greg opens without buying.
+  if (app === 'greg' && /^bodyload-git-greg-test-/.test(location.hostname)) ON = false;
   var SHOP = { anna: '/anna/', caroline: '/caroline/', greg: '/greg/' }[app] || '/';
   var WHO = { anna: ['Anna','she','her','She'], caroline: ['Caroline','she','her','She'], greg: ['Greg','he','him','He'] }[app] || ['This specialist','it','it','It'];
   var NM = WHO[0], HE = WHO[1], HIM = WHO[2], HE_ = WHO[3];
