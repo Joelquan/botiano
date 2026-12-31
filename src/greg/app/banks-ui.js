@@ -5,10 +5,10 @@ var D=window.GREG_BANKS,home=document.getElementById('s-home'),urge=document.get
 var V=[];Object.keys(D.verses).forEach(function(g){D.verses[g].forEach(function(v){V.push([g,v[0],v[1]])})});D.verses=V;
 /* deep, quiet colours: steel, forest, charcoal and Greg's amber */
 var TH={
-verses:{n:'Verses',one:'Verse',c:['#1a1208','#3a2810','#5c3f18'],a:'#f0bd5c',g:'M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V19'},
-facts:{n:'Facts',one:'Fact',c:['#08141f','#122a40','#1f4462'],a:'#8fc4e6',g:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.5 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z'},
-surveys:{n:'Surveys',one:'Survey',c:['#0b1913','#183526','#28523d'],a:'#9fd9b4',g:'M4 20V11M10 20V5M16 20v-6M2 20h20'},
-quotes:{n:'Quotes',one:'Quote',c:['#121112','#262123','#443a33'],a:'#e0bd6a',g:'M6 7h5v5c0 3-2 5.500-5 6.500M14 7h5v5c0 3-2 5.500-5 6.500'}};
+verses:{n:'Verses',one:'Verse',c:['#17191d','#2a2620','#4a3a22'],a:'#d9a441',g:'M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500V19'},
+facts:{n:'Facts',one:'Fact',c:['#17191d','#2e3a46','#3c4c5c'],a:'#d9a441',g:'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.5 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z'},
+surveys:{n:'Surveys',one:'Survey',c:['#1b1e22','#283039','#3a4450'],a:'#e3b45a',g:'M4 20V11M10 20V5M16 20v-6M2 20h20'},
+quotes:{n:'Quotes',one:'Quote',c:['#111215','#1f2226','#30343a'],a:'#d9a441',g:'M6 7h5v5c0 3-2 5.500-5 6.500M14 7h5v5c0 3-2 5.500-5 6.500'}};
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;if(t==='button')e.type='button';return e}
 function tx(p,c,t){var e=el('div',c);e.textContent=t;p.appendChild(e);return e}
 function ico(k,s){return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+TH[k].g+'"/></svg>'}
